@@ -56,11 +56,11 @@
   },
   "dip_sauce": {
     "name": "沾粉醬料商機專員",
-    "status": "待命",
+    "status": "等子安",
     "doing": "",
-    "today_result": "",
-    "waiting_for": "",
-    "updated_at": "2026-12-01T08:00:00+08:00",
+    "today_result": "台灣起步方案已完成，報告做成 Page",
+    "waiting_for": "請子安決定走 3 萬或 5 萬方案，以及要不要先向代工廠詢價",
+    "updated_at": "2026-12-01T09:48:29+08:00",
     "agent_id": "cba6bb9b-874d-4963-974f-de7428006fc7"
   },
   "restaurant_ai": {
