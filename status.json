@@ -107,26 +107,6 @@
       "created_at": "2026-12-01T18:20:00+08:00"
     },
     {
-      "id": "dashen-logo-v2",
-      "agent": "dashen",
-      "question": "蘇大醬 Logo v2 選哪一案？",
-      "options": [
-        "提案 A",
-        "提案 B",
-        "提案 C",
-        "都不要重做"
-      ],
-      "copies": [
-        "蘇大醬 Logo v2 選提案 A",
-        "蘇大醬 Logo v2 選提案 B",
-        "蘇大醬 Logo v2 選提案 C",
-        "蘇大醬 Logo v2 都不要重做"
-      ],
-      "why": "選定後才能整理成正式版",
-      "urgency": "high",
-      "created_at": "2026-12-01T18:29:00+08:00"
-    },
-    {
       "id": "threads-comment-drafts",
       "agent": "threads_editor",
       "question": "有 8 則留言草稿等你看",
