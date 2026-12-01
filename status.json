@@ -58,11 +58,11 @@
   },
   "restaurant_ai": {
     "name": "餐廳AI叫貨對帳專員",
-    "status": "待命",
-    "doing": "",
-    "today_result": "",
-    "waiting_for": "",
-    "updated_at": "2026-12-01T08:00:00+08:00"
+    "status": "等子安",
+    "doing": "小餐廳 AI 叫貨對帳起步方案",
+    "today_result": "起步方案報告完成並交給大神",
+    "waiting_for": "請子安確認「肖哥」正確名稱和外送平均時薪",
+    "updated_at": "2026-12-01T08:38:41+08:00"
   },
   "threads": {
     "account": "@eveny741107",
