@@ -75,10 +75,10 @@
   "restaurant_ai": {
     "name": "餐廳AI叫貨對帳專員",
     "status": "工作中",
-    "doing": "小餐廳 AI 叫貨對帳起步方案",
-    "today_result": "完成本週找第一家客人計畫，12/2 開始",
-    "waiting_for": "請子安確認「肖哥」正確名稱和外送平均時薪",
-    "updated_at": "2026-12-01T18:29:00+08:00",
+    "doing": "把餐廳AI叫貨對帳方案重做成專業商業報告",
+    "today_result": "",
+    "waiting_for": "",
+    "updated_at": "2026-12-01T18:29:03+08:00",
     "agent_id": "470c8904-20ad-4b65-9545-e7cb85b71ede"
   },
   "threads": {
