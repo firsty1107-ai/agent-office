@@ -12,10 +12,10 @@
   "job": {
     "name": "求職專員",
     "status": "待命",
-    "doing": "",
+    "doing": "求職暫緩到過年後",
     "today_result": "",
     "waiting_for": "",
-    "updated_at": "2026-12-01T08:00:00+08:00",
+    "updated_at": "2026-12-01T08:59:23+08:00",
     "agent_id": "6a6f36a4-0719-4bbe-82b1-c4e911c1391d"
   },
   "threads_editor": {
