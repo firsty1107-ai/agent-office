@@ -1,23 +1,31 @@
 import { AGENTS, AGENT_BY_ID, STATUS_PILL, replyHref } from "./agents.js";
 import { robotAvatar } from "./avatars.js";
+import { clearAnswered, normalizeQuestions } from "./questions.js";
+import { mountLobby } from "./lobby.js";
 
 const POLL_MS = 60_000;
-const STATUSES = new Set(["工作中", "等子安", "待命"]);
+const STATUSES = new Set(["工作中", "等子安", "待命", "暫停"]);
 
 const params = new URLSearchParams(location.search);
 const requested = params.get("status") || "status.json";
 const statusFile = /^[A-Za-z0-9._-]+\.json$/.test(requested) ? requested : "status.json";
 const demo = statusFile === "sample-status.json";
 
+if (params.get("fresh") === "1") clearAnswered();
+
 const syncLabel = document.getElementById("sync-label");
 const syncDot = document.getElementById("sync-dot");
-const cardList = document.getElementById("card-list");
-const detailEl = document.getElementById("detail");
+const resultsEl = document.getElementById("results");
+const demoNote = document.getElementById("demo-note");
+const lobby = mountLobby();
 
 let records = null;
-let selectedId = null;
+let questions = [];
 let office = null;
+let officeStarting = false;
 let lastFetchAt = 0;
+
+if (demo) demoNote.hidden = false;
 
 function esc(value) {
   return String(value ?? "")
@@ -44,11 +52,6 @@ function formatTaipei(iso) {
   return `${get("year")}/${get("month")}/${get("day")} ${get("hour")}:${get("minute")}`;
 }
 
-function emptyText(value) {
-  const text = String(value ?? "").trim();
-  return text ? esc(text) : '<span class="muted">尚無</span>';
-}
-
 function normalizeAgent(id, raw) {
   const fallback = AGENT_BY_ID[id];
   const source = raw && typeof raw === "object" ? raw : {};
@@ -65,89 +68,30 @@ function normalizeAgent(id, raw) {
   };
 }
 
-function replyLink(agentId, waiting) {
-  const href = replyHref(agentId);
-  const cls = waiting ? "reply reply-now" : "reply reply-quiet";
-  const label = waiting ? "去回覆 →" : "去回覆";
-  return `<a class="${cls}" href="${esc(href)}">${label}</a>`;
-}
-
-function bindReplyLinks(root) {
-  root.querySelectorAll("a.reply").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.stopPropagation();
-    });
-  });
-}
-
-function oneLiner(rec) {
-  if (rec.doing.trim()) return rec.doing.trim();
-  if (rec.status === "等子安" && rec.waiting_for.trim()) return rec.waiting_for.trim();
-  if (rec.status === "工作中") return "正在工作";
-  if (rec.status === "等子安") return "在等子安";
-  return "在休息區";
-}
-
 function badge(status) {
   const pill = STATUS_PILL[status] || STATUS_PILL["待命"];
   return `<span class="badge ${pill.cls}">${esc(status)}</span>`;
 }
 
-function renderCards() {
-  cardList.innerHTML = AGENTS.map((agent) => {
+function renderResults() {
+  resultsEl.innerHTML = AGENTS.map((agent) => {
     const rec = records[agent.id];
-    const selected = agent.id === selectedId ? " is-selected" : "";
-    const waiting = rec.status === "等子安";
-    return `<li><article class="card${selected}" data-id="${agent.id}" style="--accent:${agent.accent}">
-      <button class="card-hit" type="button" data-id="${agent.id}">
-        <span class="avatar">${robotAvatar(agent)}</span>
+    const result = rec.today_result.trim();
+    const body = result
+      ? `<p class="result-text">${esc(result)}</p>`
+      : rec.status === "暫停"
+        ? `<p class="result-text">暫停（過年後再開始）</p>`
+        : `<p class="result-text">今天還沒有寫成果</p>`;
+    return `<li class="result${result || rec.status === "暫停" ? "" : " is-empty"}" data-agent="${agent.id}" style="--accent:${agent.accent}">
+      <span class="avatar">${robotAvatar(agent)}</span>
+      <div class="result-top">
         <span class="who">${esc(rec.name)}</span>
         ${badge(rec.status)}
-        <span class="doing">${esc(oneLiner(rec))}</span>
-      </button>
-      ${replyLink(rec.agent_id, waiting)}
-    </article></li>`;
+      </div>
+      ${body}
+      <a class="open-chat" href="${esc(replyHref(rec.agent_id))}">打開對話</a>
+    </li>`;
   }).join("");
-  cardList.querySelectorAll(".card-hit").forEach((button) => {
-    button.addEventListener("click", () => select(button.dataset.id, "card"));
-  });
-  bindReplyLinks(cardList);
-}
-
-function renderDetail(scrollMode) {
-  if (!selectedId || !records?.[selectedId]) {
-    detailEl.innerHTML = `<p class="detail-empty">點辦公室裡的角色，或點下面的卡片，看狀態、在做什麼、今天成果、在等子安什麼。</p>`;
-    return;
-  }
-  const agent = AGENT_BY_ID[selectedId];
-  const rec = records[selectedId];
-  detailEl.innerHTML = `<article class="detail-card" style="--accent:${agent.accent}">
-    <div class="detail-top">
-      <span class="avatar avatar-lg">${robotAvatar(agent)}</span>
-      <h3>${esc(rec.name)}</h3>
-      ${badge(rec.status)}
-    </div>
-    <dl>
-      <div><dt>狀態</dt><dd>${esc(rec.status)}</dd></div>
-      <div><dt>在做什麼</dt><dd>${emptyText(rec.doing)}</dd></div>
-      <div><dt>今天成果</dt><dd>${emptyText(rec.today_result)}</dd></div>
-      <div><dt>在等子安什麼</dt><dd>${emptyText(rec.waiting_for)}</dd></div>
-      <div><dt>更新時間</dt><dd>${esc(formatTaipei(rec.updated_at))} <span class="muted">台北</span></dd></div>
-    </dl>
-    ${replyLink(rec.agent_id, rec.status === "等子安")}
-  </article>`;
-  bindReplyLinks(detailEl);
-  if (scrollMode) {
-    detailEl.scrollIntoView({ behavior: "smooth", block: scrollMode });
-  }
-}
-
-function select(id, source) {
-  if (!AGENT_BY_ID[id]) return;
-  selectedId = id;
-  renderCards();
-  renderDetail(source === "card" ? "start" : "nearest");
-  office?.setSelected(id);
 }
 
 function meter(value) {
@@ -160,6 +104,12 @@ function meter(value) {
     return `<i class="${on}" style="height:${height}%"></i>`;
   }).join("");
   return `<span class="meter${numeric === null ? " is-empty" : ""}" aria-hidden="true">${bars}</span>`;
+}
+
+function rangeMeter(numeric) {
+  const wrap = document.createElement("template");
+  wrap.innerHTML = meter(numeric);
+  return wrap.content.firstElementChild;
 }
 
 function renderThreads(threads) {
@@ -180,12 +130,6 @@ function renderThreads(threads) {
   }
   const time = document.getElementById("threads-time");
   time.textContent = data.updated_at ? `更新時間：${formatTaipei(data.updated_at)} 台北` : "更新時間：尚未更新";
-}
-
-function rangeMeter(numeric) {
-  const wrap = document.createElement("template");
-  wrap.innerHTML = meter(numeric);
-  return wrap.content.firstElementChild;
 }
 
 function showFallback() {
@@ -215,6 +159,39 @@ function markSync(ok) {
   }
 }
 
+function bootOffice() {
+  if (office || officeStarting) {
+    office?.setActive(true);
+    return;
+  }
+  if (!webglOk()) {
+    showFallback();
+    return;
+  }
+  officeStarting = true;
+  import("./office.js")
+    .then((mod) => mod.start(document.getElementById("scene-root"), {
+      onSelect: (id) => {
+        office?.setSelected(id);
+        document.querySelector(`[data-agent="${id}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      },
+    }))
+    .then((handle) => {
+      office = handle;
+      const fold = document.getElementById("office-fold");
+      office.setActive(fold.open);
+      const reset = document.getElementById("reset-view");
+      reset.hidden = false;
+      reset.addEventListener("click", () => handle.resetView());
+      if (records) office.setData(records, { demo });
+    })
+    .catch((error) => {
+      console.error(error);
+      officeStarting = false;
+      showFallback();
+    });
+}
+
 async function loadStatus() {
   try {
     const response = await fetch(`./${statusFile}?t=${Date.now()}`, { cache: "no-store" });
@@ -223,10 +200,11 @@ async function loadStatus() {
     const next = {};
     for (const agent of AGENTS) next[agent.id] = normalizeAgent(agent.id, data?.[agent.id]);
     records = next;
+    questions = normalizeQuestions(data?.questions);
     lastFetchAt = Date.now();
     renderThreads(data?.threads);
-    renderCards();
-    renderDetail(null);
+    renderResults();
+    lobby.setQuestions(questions);
     office?.setData(records, { demo });
     markSync(true);
   } catch (error) {
@@ -235,35 +213,18 @@ async function loadStatus() {
     if (!records) {
       records = {};
       for (const agent of AGENTS) records[agent.id] = normalizeAgent(agent.id, null);
-      renderCards();
+      renderResults();
+      lobby.fail();
     }
   }
 }
 
-function bootOffice() {
-  if (!webglOk()) {
-    showFallback();
-    return;
-  }
-  import("./office.js")
-    .then((mod) => mod.start(document.getElementById("scene-root"), {
-      onSelect: (id) => select(id, "scene"),
-    }))
-    .then((handle) => {
-      office = handle;
-      const reset = document.getElementById("reset-view");
-      reset.hidden = false;
-      reset.addEventListener("click", () => handle.resetView());
-      if (selectedId) office.setSelected(selectedId);
-      if (records) office.setData(records, { demo });
-    })
-    .catch((error) => {
-      console.error(error);
-      showFallback();
-    });
-}
+document.getElementById("office-fold").addEventListener("toggle", () => {
+  const fold = document.getElementById("office-fold");
+  if (fold.open) bootOffice();
+  else office?.setActive(false);
+});
 
-bootOffice();
 loadStatus();
 setInterval(loadStatus, POLL_MS);
 document.addEventListener("visibilitychange", () => {

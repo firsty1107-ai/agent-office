@@ -16,6 +16,10 @@ function propMarkup(id, accent) {
     case "dashen":
       return `<path d="M30 36 h4 l2 16 h-8 z" fill="#ffd15c"/>
         <path d="M32 40 l3 4 h-6 z" fill="#1a2744"/>`;
+    case "secretary":
+      return `<rect x="42" y="32" width="14" height="18" rx="2" fill="#f7f1ff" stroke="${accent}" stroke-width="1.5"/>
+        <path d="M42 36 h14" stroke="#ffd15c" stroke-width="2"/>
+        <path d="M45 41 h8 M45 45 h6" stroke="#3a2a55" stroke-width="1.2"/>`;
     case "finance":
       return `<rect x="40" y="38" width="16" height="18" rx="2" fill="#12324f" stroke="${accent}" stroke-width="1.4"/>
         <rect x="42" y="40" width="12" height="5" rx="1" fill="${accent}"/>

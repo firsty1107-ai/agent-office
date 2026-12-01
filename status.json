@@ -2,20 +2,29 @@
   "$schema": "./status.schema.json",
   "dashen": {
     "name": "大神",
-    "status": "待命",
+    "status": "工作中",
     "doing": "",
-    "today_result": "",
+    "today_result": "蘇大醬文案審完、開了秘書、餐廳AI啟動",
     "waiting_for": "",
-    "updated_at": "2026-12-01T08:00:00+08:00",
+    "updated_at": "2026-12-01T18:29:00+08:00",
     "agent_id": "c2650d00-9535-4d5a-b062-ab33e888b81e"
+  },
+  "secretary": {
+    "name": "大神秘書",
+    "status": "工作中",
+    "doing": "幫大神看大家的進度",
+    "today_result": "開始整理大家的進度",
+    "waiting_for": "",
+    "updated_at": "2026-12-01T18:23:00+08:00",
+    "agent_id": "6f0b737f-c84d-4fec-93fa-1447654dc6bb"
   },
   "job": {
     "name": "求職專員",
-    "status": "待命",
-    "doing": "求職暫緩到過年後",
+    "status": "暫停",
+    "doing": "暫停（過年後再開始）",
     "today_result": "",
     "waiting_for": "",
-    "updated_at": "2026-12-01T08:59:23+08:00",
+    "updated_at": "2026-12-01T18:23:00+08:00",
     "agent_id": "6a6f36a4-0719-4bbe-82b1-c4e911c1391d"
   },
   "threads_editor": {
@@ -38,29 +47,29 @@
   },
   "claude": {
     "name": "Claude",
-    "status": "待命",
+    "status": "工作中",
     "doing": "",
-    "today_result": "",
+    "today_result": "蘇大醬賣場文案、Logo v2 三案、辦公室主動提問改版",
     "waiting_for": "",
-    "updated_at": "2026-12-01T08:00:00+08:00",
+    "updated_at": "2026-12-01T18:29:00+08:00",
     "agent_id": "a191f161-322f-4134-9f52-92f1b27ffec1"
   },
   "sudajiang": {
     "name": "蘇大醬品牌專員",
-    "status": "等子安",
+    "status": "工作中",
     "doing": "蘇大醬 logo 重做準備、商標初查追蹤",
     "today_result": "完成智慧局第30類商標初查，未見同名；Page與準備清單已統一改名蘇大醬；排好12月到2月時程",
-    "waiting_for": "請子安丟2到3個喜歡的logo參考圖",
-    "updated_at": "2026-12-01T08:37:54+08:00",
+    "waiting_for": "",
+    "updated_at": "2026-12-01T18:29:00+08:00",
     "agent_id": "3062e109-c0cb-4576-ba33-838a84c0de05"
   },
   "dip_sauce": {
     "name": "沾粉醬料商機專員",
-    "status": "等子安",
+    "status": "暫停",
     "doing": "",
-    "today_result": "台灣起步方案已完成，報告做成 Page",
+    "today_result": "等資遣費入帳再決定預算",
     "waiting_for": "請子安決定走 3 萬或 5 萬方案，以及要不要先向代工廠詢價",
-    "updated_at": "2026-12-01T09:48:29+08:00",
+    "updated_at": "2026-12-01T18:29:00+08:00",
     "agent_id": "cba6bb9b-874d-4963-974f-de7428006fc7"
   },
   "restaurant_ai": {
@@ -79,5 +88,45 @@
     "views_yesterday": 1622,
     "reach_today": null,
     "updated_at": "2026-12-01T09:23:41+08:00"
-  }
+  },
+  "questions": [
+    {
+      "id": "finance-cash-numbers",
+      "agent": "finance",
+      "question": "需要你的存款、每月生活費、渣打貸款利率，才能算還款計畫",
+      "options": ["我現在去回答", "先用暫定試算"],
+      "copies": ["我的存款是…、每月生活費…、渣打利率…", ""],
+      "why": "沒有這三個數字，還款計畫只能用假設值。",
+      "urgency": "high",
+      "created_at": "2026-12-01T18:20:00+08:00"
+    },
+    {
+      "id": "dashen-logo-v2",
+      "agent": "dashen",
+      "question": "蘇大醬 Logo v2 選哪一案？",
+      "options": ["提案 A", "提案 B", "提案 C", "都不要重做"],
+      "copies": ["蘇大醬 Logo v2 選提案 A", "蘇大醬 Logo v2 選提案 B", "蘇大醬 Logo v2 選提案 C", "蘇大醬 Logo v2 都不要重做"],
+      "why": "選定後才能整理成正式版",
+      "urgency": "high",
+      "created_at": "2026-12-01T18:29:00+08:00"
+    },
+    {
+      "id": "threads-comment-drafts",
+      "agent": "threads_editor",
+      "question": "有 8 則留言草稿等你看",
+      "options": ["現在去看", "今天先不發"],
+      "why": "八則草稿還在等，沒看過就不能發。",
+      "urgency": "medium",
+      "created_at": "2026-12-01T18:21:00+08:00"
+    },
+    {
+      "id": "threads-ai-label",
+      "agent": "threads_editor",
+      "question": "找不到 AI 標籤，需要一張有標籤的貼文截圖",
+      "options": ["我去傳截圖", "不用管標籤"],
+      "why": "沒有那張截圖，就不知道標籤要放哪。",
+      "urgency": "medium",
+      "created_at": "2026-12-01T18:22:00+08:00"
+    }
+  ]
 }

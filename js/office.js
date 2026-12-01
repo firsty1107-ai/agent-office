@@ -165,16 +165,14 @@ export function start(container, hooks) {
 
   function tick(now) {
     requestAnimationFrame(tick);
-    if (document.hidden) return;
+    if (document.hidden || !running) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const time = now / 1000;
     for (const agent of robots) stepAgent(agent, dt, time, now);
     stepAmbient(time);
-    if (running) {
-      renderer.render(scene, camera);
-      labelRenderer.render(scene, camera);
-    }
+    renderer.render(scene, camera);
+    labelRenderer.render(scene, camera);
   }
 
   let booted = false;
@@ -191,6 +189,10 @@ export function start(container, hooks) {
         agent.ring.visible = on;
         agent.nameEl.classList.toggle("is-selected", on);
       }
+    },
+    setActive(on) {
+      running = !!on;
+      if (running) resize();
     },
     resetView,
   };
@@ -221,7 +223,7 @@ export function start(container, hooks) {
       const delay = meta.first ? agent.index * 260 : 0;
       clearTimeout(agent.doneTimer);
       agent.doneTimer = setTimeout(() => popDone(agent), delay);
-    } else if (changed && status === "待命") {
+    } else if (changed && atRest(status)) {
       clearTimeout(agent.doneTimer);
       setBubble(agent, "off");
     }
@@ -241,7 +243,7 @@ export function start(container, hooks) {
   }
 
   function moveAgent(agent, status, animate) {
-    const goal = status === "待命" ? agent.rest : agent.seat;
+    const goal = atRest(status) ? agent.rest : agent.seat;
     const dist = Math.hypot(agent.root.position.x - goal.x, agent.root.position.z - goal.z);
     agent.arriveStatus = status;
     if (!animate || dist < 0.18) {
@@ -279,14 +281,14 @@ export function start(container, hooks) {
         { x: rest.x, z: rest.z },
       ];
     }
-    if (status !== "待命") points.reverse();
+    if (!atRest(status)) points.reverse();
     const filtered = [];
     let prev = { x: agent.root.position.x, z: agent.root.position.z };
     for (const point of points) {
       if (Math.hypot(point.x - prev.x, point.z - prev.z) > 0.08) filtered.push(point);
       prev = point;
     }
-    const goal = status === "待命" ? rest : seat;
+    const goal = atRest(status) ? rest : seat;
     const last = filtered[filtered.length - 1];
     if (!last || Math.hypot(last.x - goal.x, last.z - goal.z) > 0.05) filtered.push({ x: goal.x, z: goal.z });
     return filtered;
@@ -649,6 +651,13 @@ export function start(container, hooks) {
       const shaker = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.12, 8), eyeMat);
       shaker.position.set(0.08, 0.06, 0);
       held.add(dish, shaker);
+      arm.add(held);
+    } else if (def.id === "secretary") {
+      const board = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.2, 0.02), new THREE.MeshLambertMaterial({ color: 0xf7f1ff }));
+      const clip = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.028, 0.025), goldMat);
+      clip.position.y = 0.09;
+      clip.position.z = 0.012;
+      held.add(board, clip);
       arm.add(held);
     } else if (def.id === "claude") {
       const base = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.015, 0.14), frameMat);
@@ -1158,6 +1167,10 @@ export function start(container, hooks) {
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy?.() || 4;
     return tex;
   }
+}
+
+function atRest(status) {
+  return status === "待命" || status === "暫停";
 }
 
 function phaseOf(status) {

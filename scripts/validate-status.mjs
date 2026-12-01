@@ -2,9 +2,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { AGENTS } from "../js/agents.js";
+import { checkQuestionList, validTaipeiTime } from "../js/questions.js";
 
 const NAMES = {
   dashen: "大神",
+  secretary: "大神秘書",
   job: "求職專員",
   threads_editor: "外送日記小編",
   finance: "理財管家",
@@ -14,8 +16,7 @@ const NAMES = {
   restaurant_ai: "餐廳AI叫貨對帳專員",
 };
 const IDS = Object.keys(NAMES);
-const STATUSES = new Set(["工作中", "等子安", "待命"]);
-const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/;
+const STATUSES = new Set(["工作中", "等子安", "待命", "暫停"]);
 const AGENT_IDS = Object.fromEntries(AGENTS.map((agent) => [agent.id, agent.agentId]));
 const AGENT_KEYS = ["name", "agent_id", "status", "doing", "today_result", "waiting_for", "updated_at"];
 const THREAD_KEYS = ["account", "name", "followers", "views_yesterday", "reach_today", "updated_at"];
@@ -23,10 +24,6 @@ const THREAD_KEYS = ["account", "name", "followers", "views_yesterday", "reach_t
 const args = process.argv.slice(2).filter((arg) => arg !== "--seed");
 const seedMode = process.argv.includes("--seed");
 const files = args.length ? args : ["status.json"];
-
-function validTime(value) {
-  return typeof value === "string" && TIME.test(value) && !Number.isNaN(new Date(value).getTime());
-}
 
 function checkAgent(id, entry, errors) {
   if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
@@ -37,12 +34,12 @@ function checkAgent(id, entry, errors) {
   if (extra.length) errors.push(`${id} 多了欄位：${extra.join("、")}`);
   if (entry.name !== NAMES[id]) errors.push(`${id}.name 必須是「${NAMES[id]}」`);
   if (entry.agent_id !== AGENT_IDS[id]) errors.push(`${id}.agent_id 不能改，必須是 ${AGENT_IDS[id]}`);
-  if (!STATUSES.has(entry.status)) errors.push(`${id}.status 只能是 工作中、等子安、待命`);
+  if (!STATUSES.has(entry.status)) errors.push(`${id}.status 只能是 工作中、等子安、待命、暫停`);
   for (const key of ["doing", "today_result", "waiting_for"]) {
     if (typeof entry[key] !== "string") errors.push(`${id}.${key} 必須是字串`);
     else if ([...entry[key]].length > 200) errors.push(`${id}.${key} 請不要超過 200 字`);
   }
-  if (!validTime(entry.updated_at)) {
+  if (!validTaipeiTime(entry.updated_at)) {
     errors.push(`${id}.updated_at 必須是台北時間，例如 2026-12-01T09:30:00+08:00`);
   }
 }
@@ -61,7 +58,7 @@ function checkThreads(entry, errors) {
     const ok = value === null || (Number.isInteger(value) && value >= 0);
     if (!ok) errors.push(`threads.${key} 必須是 0 以上的整數或 null`);
   }
-  if (!(entry.updated_at === null || validTime(entry.updated_at))) {
+  if (!(entry.updated_at === null || validTaipeiTime(entry.updated_at))) {
     errors.push("threads.updated_at 必須是 null 或台北時間");
   }
 }
@@ -71,7 +68,7 @@ function validate(data, file) {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     return ["最外層必須是物件"];
   }
-  const allowed = new Set(["$schema", ...IDS, "threads"]);
+  const allowed = new Set(["$schema", ...IDS, "threads", "questions"]);
   const extra = Object.keys(data).filter((key) => !allowed.has(key));
   if (extra.length) errors.push(`多了欄位：${extra.join("、")}`);
   if (data.$schema !== undefined && typeof data.$schema !== "string") errors.push("$schema 必須是字串");
@@ -81,6 +78,8 @@ function validate(data, file) {
   }
   if (!("threads" in data)) errors.push("缺少 threads");
   else checkThreads(data.threads, errors);
+  if (!("questions" in data)) errors.push("缺少 questions");
+  else errors.push(...checkQuestionList(data.questions));
 
   if (path.basename(file).includes("sample") && errors.length === 0) {
     const seen = new Set(IDS.map((id) => data[id].status));
@@ -101,6 +100,9 @@ function validate(data, file) {
       for (const key of ["followers", "views_yesterday", "reach_today", "updated_at"]) {
         if (threads[key] !== null) errors.push(`種子檔 threads.${key} 必須是 null`);
       }
+    }
+    if (Array.isArray(data.questions) && data.questions.length) {
+      errors.push("種子檔 questions 必須是空陣列");
     }
   }
   return errors;
