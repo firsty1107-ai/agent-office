@@ -79,5 +79,43 @@
     "views_yesterday": 1622,
     "reach_today": null,
     "updated_at": "2026-12-01T09:23:41+08:00"
-  }
+  },
+  "questions": [
+    {
+      "id": "sample-finance-cash",
+      "agent": "finance",
+      "question": "現金流試算要先用哪種做法？",
+      "options": ["先用假設值繼續算", "等我補上真實數字再算", "今天先暫停"],
+      "why": "空窗期的還款提醒還在跑，做法不定就會一直用假設值。",
+      "urgency": "high",
+      "created_at": "2026-12-01T08:38:00+08:00"
+    },
+    {
+      "id": "sample-dip-plan",
+      "agent": "dip_sauce",
+      "question": "台灣起步要先走哪一個方案？",
+      "options": ["選 3 萬方案", "選 5 萬方案", "先向代工廠詢價再決定", "這週先暫停"],
+      "why": "方案不定，報價和時程都排不下去。",
+      "urgency": "high",
+      "created_at": "2026-12-01T09:48:00+08:00"
+    },
+    {
+      "id": "sample-threads-coin",
+      "agent": "threads_editor",
+      "question": "硬幣篇那三則留言，現在可以發嗎？",
+      "options": ["可以發", "先別發，我再改", "只發最溫和的一則"],
+      "why": "草稿從早上放到現在，留言區還開著。",
+      "urgency": "medium",
+      "created_at": "2026-12-01T16:05:00+08:00"
+    },
+    {
+      "id": "sample-logo-next",
+      "agent": "sudajiang",
+      "question": "蘇大醬的標誌，這週要怎麼走？",
+      "options": ["我晚點丟參考圖", "先用現有方向出一版", "等查完商標再動"],
+      "why": "沒有方向的話，十二月的時程會卡在第一張圖。",
+      "urgency": "low",
+      "created_at": "2026-12-01T08:37:00+08:00"
+    }
+  ]
 }

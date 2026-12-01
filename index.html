@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lobby.css">
   <script type="importmap">
   {
     "imports": {
@@ -24,7 +25,7 @@
     <header>
       <div>
         <h1>小安的 AI 辦公室</h1>
-        <p class="sub">八位助理現在在忙、在等，還是在休息。</p>
+        <p class="sub">專員會自己走過來。點一個答案就好。</p>
       </div>
       <div class="sync">
         <span id="sync-dot" class="dot"></span>
@@ -32,59 +33,107 @@
       </div>
     </header>
 
-    <section class="stage" aria-label="辦公室">
-      <div class="threads" id="threads">
-        <div class="threads-head">
-          <h2>Threads 數字</h2>
-          <span>@eveny741107</span>
+    <section class="lobby" aria-labelledby="banner-title">
+      <p id="demo-note" class="demo-note" hidden>現在看的是示範檔。</p>
+      <div class="banner">
+        <p class="banner-mark" aria-hidden="true">問</p>
+        <div>
+          <p class="banner-kicker" id="banner-kicker">先看這裡</p>
+          <h2 id="banner-title">今天專員有 <span id="remain-count" class="count">…</span> 個問題問你</h2>
         </div>
-        <div class="metrics">
-          <article class="metric pink" data-key="followers">
-            <span class="k">追蹤者</span>
-            <span class="v is-empty">尚未更新</span>
-            <span class="meter is-empty" aria-hidden="true"></span>
-          </article>
-          <article class="metric green" data-key="views_yesterday">
-            <span class="k">昨日觀看</span>
-            <span class="v is-empty">尚未更新</span>
-            <span class="meter is-empty" aria-hidden="true"></span>
-          </article>
-          <article class="metric cyan" data-key="reach_today">
-            <span class="k">今日觸及</span>
-            <span class="v is-empty">尚未更新</span>
-            <span class="meter is-empty" aria-hidden="true"></span>
-          </article>
+      </div>
+      <div class="progress-row">
+        <p id="progress-label">今日已回答 …</p>
+        <div id="progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-labelledby="progress-label">
+          <span id="progress-fill"></span>
         </div>
-        <p class="threads-foot">
-          <span>小安的外送日記</span>
-          <span>外送日記小編每天 09:00 更新</span>
-          <span id="threads-time">更新時間：尚未更新</span>
-        </p>
       </div>
-      <div class="scene-wrap">
-        <div id="scene-root"></div>
-        <button type="button" id="reset-view" class="reset-view" hidden>重設視角</button>
-        <p id="webgl-fallback" class="webgl-fallback" hidden>這個瀏覽器沒辦法顯示 3D 辦公室，下面的卡片一樣可以看狀態。</p>
+      <div class="lobby-grid">
+        <div class="visit" id="visit">
+          <div class="floor" aria-hidden="true"></div>
+          <div class="door" aria-hidden="true"></div>
+          <div class="work-desk" aria-hidden="true"><span></span></div>
+          <div class="glass" aria-hidden="true">
+            <span class="shine"></span>
+            <span class="ripple"></span>
+            <span class="ripple delay"></span>
+            <b class="knock-word">叩叩</b>
+          </div>
+          <div class="queue" id="queue" aria-hidden="true"></div>
+          <div class="visitor-slot" id="visitor-slot"></div>
+          <p class="visit-note" id="visit-note">正在看誰要走過來</p>
+        </div>
+        <div id="qcard" aria-live="polite"></div>
       </div>
-      <p class="hint">
-        <span class="hint-desk">點角色看詳細。按住左鍵拖曳才會旋轉，放開就停。滾輪可縮放。</span>
-        <span class="hint-touch">點角色看詳細。在辦公室上單指拖曳才會旋轉，放開就停。雙指可縮放。滑動整頁請從辦公室外面開始。</span>
+    </section>
+
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">今天的成果</h2>
+      <ul id="results" class="results"></ul>
+    </section>
+
+    <section class="threads" aria-label="外送日記數字">
+      <div class="threads-head">
+        <h2>外送日記數字</h2>
+        <span>@eveny741107</span>
+      </div>
+      <div class="metrics">
+        <article class="metric pink" data-key="followers">
+          <span class="k">追蹤者</span>
+          <span class="v is-empty">尚未更新</span>
+          <span class="meter is-empty" aria-hidden="true"></span>
+        </article>
+        <article class="metric green" data-key="views_yesterday">
+          <span class="k">昨日觀看</span>
+          <span class="v is-empty">尚未更新</span>
+          <span class="meter is-empty" aria-hidden="true"></span>
+        </article>
+        <article class="metric cyan" data-key="reach_today">
+          <span class="k">今日觸及</span>
+          <span class="v is-empty">尚未更新</span>
+          <span class="meter is-empty" aria-hidden="true"></span>
+        </article>
+      </div>
+      <p class="threads-foot">
+        <span>小安的外送日記</span>
+        <span>外送日記小編每天 09:00 更新</span>
+        <span id="threads-time">更新時間：尚未更新</span>
       </p>
     </section>
 
-    <section id="detail" class="detail" aria-live="polite">
-      <p class="detail-empty">點辦公室裡的角色，或點下面的卡片，看狀態、在做什麼、今天成果、在等子安什麼。</p>
-    </section>
-
-    <section aria-labelledby="roster-title">
-      <h2 id="roster-title">助理名單</h2>
-      <ul id="card-list" class="cards"></ul>
-    </section>
+    <details class="office-fold" id="office-fold">
+      <summary>看立體辦公室</summary>
+      <p class="office-lead">位子和休息區還在。想看誰在工作再打開，平常不用進來找人。</p>
+      <div class="stage">
+        <div class="scene-wrap">
+          <div id="scene-root"></div>
+          <button type="button" id="reset-view" class="reset-view" hidden>重設視角</button>
+          <p id="webgl-fallback" class="webgl-fallback" hidden>這個瀏覽器沒辦法顯示立體辦公室。</p>
+        </div>
+        <p class="hint">
+          <span class="hint-desk">點角色會跳到他的今天成果。按住左鍵拖曳才會旋轉，放開就停。滾輪可縮放。</span>
+          <span class="hint-touch">點角色會跳到他的今天成果。單指拖曳才會旋轉，放開就停。雙指可縮放。</span>
+        </p>
+      </div>
+    </details>
 
     <footer>
-      <p>狀態檔每 60 秒重新讀取。外送日記小編每天 09:00（台北時間）寫入 Threads 數字。數字是空的會顯示「尚未更新」。</p>
+      <p>問題從狀態檔讀進來，每 60 秒更新一次。點選項會把回覆句子複製起來，並打開那位專員的對話，貼上送出即可。回答記在這台裝置，換手機或清除資料後會再出現。</p>
+      <button type="button" id="clear-answers" class="text-btn">清除這台裝置的回答紀錄</button>
     </footer>
-    <noscript class="noscript">請開啟 JavaScript，才能看見辦公室與狀態。</noscript>
+    <noscript class="noscript">請開啟瀏覽器的網頁腳本，才能看到專員走過來問你。</noscript>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden>已複製，貼上送出即可</div>
+  <div id="fallback" class="sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="fallback-title">
+      <h3 id="fallback-title">這句話沒有複製成功</h3>
+      <p id="fallback-help">請點一下框裡的文字，全選後複製，再打開對話貼上。</p>
+      <textarea id="fallback-text" readonly rows="4"></textarea>
+      <button type="button" class="option" id="fallback-copy">再複製一次</button>
+      <a id="fallback-open" class="reply reply-now" href="#">打開對話</a>
+      <button type="button" id="fallback-dismiss" class="text-btn">先收起</button>
+    </div>
   </div>
   <script type="module" src="js/main.js"></script>
 </body>

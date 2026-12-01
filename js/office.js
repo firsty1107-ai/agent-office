@@ -165,16 +165,14 @@ export function start(container, hooks) {
 
   function tick(now) {
     requestAnimationFrame(tick);
-    if (document.hidden) return;
+    if (document.hidden || !running) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const time = now / 1000;
     for (const agent of robots) stepAgent(agent, dt, time, now);
     stepAmbient(time);
-    if (running) {
-      renderer.render(scene, camera);
-      labelRenderer.render(scene, camera);
-    }
+    renderer.render(scene, camera);
+    labelRenderer.render(scene, camera);
   }
 
   let booted = false;
@@ -191,6 +189,10 @@ export function start(container, hooks) {
         agent.ring.visible = on;
         agent.nameEl.classList.toggle("is-selected", on);
       }
+    },
+    setActive(on) {
+      running = !!on;
+      if (running) resize();
     },
     resetView,
   };

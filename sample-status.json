@@ -79,5 +79,34 @@
     "views_yesterday": 8600,
     "reach_today": 2180,
     "updated_at": "2026-12-01T09:00:00+08:00"
-  }
+  },
+  "questions": [
+    {
+      "id": "sample-job-track",
+      "agent": "job",
+      "question": "這週想先投哪一個方向？",
+      "options": ["產品相關", "資料相關", "營運相關", "先暫停"],
+      "why": "方向不定，職缺清單沒辦法縮。",
+      "urgency": "high",
+      "created_at": "2026-12-01T09:20:00+08:00"
+    },
+    {
+      "id": "sample-brand-copy",
+      "agent": "sudajiang",
+      "question": "這兩則文案要發哪一則？",
+      "options": ["發第一則", "發第二則", "先別發"],
+      "why": "兩則都寫好了，差你點頭。",
+      "urgency": "medium",
+      "created_at": "2026-12-01T09:18:00+08:00"
+    },
+    {
+      "id": "sample-diary-post",
+      "agent": "threads_editor",
+      "question": "今天的外送日記可以發了嗎？",
+      "options": ["可以發", "我再看一眼", "今天先不發"],
+      "why": "草稿已經好了，發出前想跟你確認。",
+      "urgency": "low",
+      "created_at": "2026-12-01T09:00:00+08:00"
+    }
+  ]
 }
