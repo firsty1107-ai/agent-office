@@ -206,8 +206,27 @@ h2 {
   display: block;
   width: 100% !important;
   height: 100% !important;
-  touch-action: pan-y;
+  touch-action: none;
 }
+
+.reset-view {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(170, 200, 240, 0.45);
+  background: rgba(8, 18, 36, 0.88);
+  color: #e7f1ff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reset-view[hidden] { display: none; }
 
 .webgl-fallback {
   margin: 0;
@@ -273,6 +292,35 @@ body.no-webgl .scene-wrap { height: auto; }
   background: var(--accent, #9eb4ce);
   box-shadow: 0 0 8px var(--accent, transparent);
   flex: none;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  display: block;
+  flex: none;
+}
+
+.avatar svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.avatar-lg {
+  width: 52px;
+  height: 52px;
+}
+
+.nametag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nametag .avatar {
+  width: 18px;
+  height: 18px;
 }
 
 .detail-card dl {
@@ -343,7 +391,7 @@ body.no-webgl .scene-wrap { height: auto; }
 
 .card-hit {
   display: grid;
-  grid-template-columns: 10px 1fr auto;
+  grid-template-columns: 40px 1fr auto;
   gap: 4px 10px;
   align-items: center;
   width: 100%;
@@ -572,8 +620,9 @@ button.pill {
 .bubble.wait.show { animation: floaty 2.4s ease-in-out infinite; }
 
 @keyframes floaty {
-  0%, 100% { transform: translate(-50%, -130%) scale(1); }
-  50% { transform: translate(-50%, -156%) scale(1); }
+  0%, 100% { transform: translate(-50%, -118%) scale(1); }
+  40% { transform: translate(-50%, -188%) scale(1.08); }
+  70% { transform: translate(-50%, -140%) scale(1.02); }
 }
 
 .noscript {

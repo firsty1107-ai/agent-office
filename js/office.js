@@ -2,8 +2,13 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { CSS2DObject, CSS2DRenderer } from "three/addons/renderers/CSS2DRenderer.js";
 import { AGENTS, STATUS_PILL, replyHref } from "./agents.js";
+import { robotAvatar } from "./avatars.js";
 
 const GM = { x0: -8.05, x1: -3.95, z0: -5.7, z1: -2.12, door0: -6.45, door1: -4.95 };
+const SOFA_SEATS = {
+  finance: { x: 4.55, z: 4.15 },
+  claude: { x: 6.05, z: 4.15 },
+};
 const CORRIDOR_Z = 1.2;
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -65,6 +70,14 @@ export function start(container, hooks) {
   const sofaDark = new THREE.MeshLambertMaterial({ color: 0x3456d4 });
   const sofaLite = new THREE.MeshLambertMaterial({ color: 0x89a4ff });
   const cabinetMat = new THREE.MeshLambertMaterial({ color: 0x1a406e });
+  const mugMat = new THREE.MeshLambertMaterial({ color: 0xf6f1e8 });
+  const plants = [];
+  const blinkLights = [];
+  const chartTextures = [];
+  let dust = null;
+  let clockFace = null;
+  let clockStamp = "";
+  let clockStampTime = 0;
   const glassMat = new THREE.MeshBasicMaterial({
     color: 0xc6ecff,
     transparent: true,
@@ -86,11 +99,12 @@ export function start(container, hooks) {
   const pickables = [];
   const robots = AGENTS.map((def, index) => buildAgent(def, index));
 
+  const camHome = { theta: 0.58, phi: 0.26 };
   const cam = {
-    theta: 0.5,
-    phi: 0.18,
+    theta: camHome.theta,
+    phi: camHome.phi,
     radius: 22,
-    target: new THREE.Vector3(0.05, 0, 0.35),
+    target: new THREE.Vector3(0.1, 0.2, 0.15),
   };
   let userMoved = false;
 
@@ -102,6 +116,14 @@ export function start(container, hooks) {
       target.z + radius * Math.sin(theta) * Math.cos(phi),
     );
     camera.lookAt(target);
+  }
+
+  function resetView() {
+    userMoved = false;
+    cam.theta = camHome.theta;
+    cam.phi = camHome.phi;
+    cam.radius = defaultRadius(camera.aspect);
+    applyCamera();
   }
 
   function defaultRadius(aspect) {
@@ -120,9 +142,11 @@ export function start(container, hooks) {
     renderer.setSize(width, height, false);
     labelRenderer.setSize(width, height);
     if (!userMoved) {
-      cam.radius = defaultRadius(camera.aspect);
-      cam.phi = camera.aspect < 1.15 ? 0.06 : 0.18;
-      applyCamera();
+      const next = defaultRadius(camera.aspect);
+      if (Math.abs(next - cam.radius) > 0.15) {
+        cam.radius = next;
+        applyCamera();
+      }
     }
   }
 
@@ -146,6 +170,7 @@ export function start(container, hooks) {
     last = now;
     const time = now / 1000;
     for (const agent of robots) stepAgent(agent, dt, time, now);
+    stepAmbient(time);
     if (running) {
       renderer.render(scene, camera);
       labelRenderer.render(scene, camera);
@@ -167,6 +192,7 @@ export function start(container, hooks) {
         agent.nameEl.classList.toggle("is-selected", on);
       }
     },
+    resetView,
   };
 
   function applyRecord(agent, rec, meta) {
@@ -297,41 +323,104 @@ export function start(container, hooks) {
       turnToward(agent, 0, dt);
     }
 
-    const sitTarget = agent.phase === "work" || agent.phase === "wait" ? 1 : 0;
-    agent.sit += (sitTarget - agent.sit) * Math.min(1, dt * 6);
     const walking = agent.phase === "walk";
     const swing = walking ? Math.sin(time * 9 + agent.seed) : 0;
+    let drink = 0;
+    let stretch = 0;
+    let sitTarget = agent.phase === "work" || agent.phase === "wait" ? 1 : 0;
+    if (agent.phase === "rest" && !walking && !agent.pendingPath && !reduceMotion) {
+      const cycle = (time + agent.seed * 2.7) % 14;
+      if (cycle < 4.2) drink = Math.sin((cycle / 4.2) * Math.PI);
+      else if (cycle < 8) stretch = Math.sin(((cycle - 4.2) / 3.8) * Math.PI);
+      else sitTarget = Math.sin(((cycle - 8) / 6) * Math.PI);
+    }
+    agent.sit += (sitTarget - agent.sit) * Math.min(1, dt * 6);
     agent.thighL.rotation.x = THREE.MathUtils.lerp(swing * 0.75, 1.2, agent.sit);
     agent.thighR.rotation.x = THREE.MathUtils.lerp(-swing * 0.75, 1.2, agent.sit);
     agent.shinL.rotation.x = THREE.MathUtils.lerp(0, -1.25, agent.sit);
     agent.shinR.rotation.x = THREE.MathUtils.lerp(0, -1.25, agent.sit);
 
-    if (agent.phase === "work") {
-      agent.armL.rotation.x = -1.15 + Math.sin(time * 14 + agent.seed) * 0.42;
-      agent.armR.rotation.x = -1.15 + Math.sin(time * 14 + agent.seed + 1.3) * 0.42;
-    } else if (walking) {
+    agent.mug.visible = false;
+    if (walking) {
       agent.armL.rotation.x = -swing * 0.55;
       agent.armR.rotation.x = swing * 0.55;
+    } else if (agent.phase === "work") {
+      const type = reduceMotion ? 0 : Math.sin(time * 16 + agent.seed);
+      agent.armL.rotation.x = -1.2 + type * 0.55;
+      agent.armR.rotation.x = -1.2 + Math.sin(time * 16 + agent.seed + 1.4) * (reduceMotion ? 0 : 0.55);
+    } else if (drink > 0.04) {
+      agent.mug.visible = true;
+      agent.armR.rotation.x = -0.35 - drink * 1.45;
+      agent.armL.rotation.x = 0.2;
+      agent.steam.forEach((puff, index) => {
+        const rise = (time * 0.7 + index * 0.33) % 1;
+        puff.position.y = 0.08 + rise * 0.22;
+        puff.material.opacity = 0.45 * (1 - rise);
+      });
+    } else if (stretch > 0.04) {
+      agent.armL.rotation.x = -stretch * 2.6;
+      agent.armR.rotation.x = -stretch * 2.55;
+      agent.armL.rotation.z = stretch * 0.3;
+      agent.armR.rotation.z = -stretch * 0.3;
     } else {
-      const idle = Math.sin(time * 1.6 + agent.seed) * 0.08;
+      const idle = reduceMotion ? 0 : Math.sin(time * 1.6 + agent.seed) * 0.08;
       agent.armL.rotation.x = idle;
       agent.armR.rotation.x = -idle;
+      agent.armL.rotation.z = 0;
+      agent.armR.rotation.z = 0;
+    }
+    if (stretch <= 0.04) {
+      agent.armL.rotation.z = 0;
+      agent.armR.rotation.z = 0;
     }
 
-    const bob = walking ? Math.abs(Math.sin(time * 9 + agent.seed)) * 0.045 : Math.sin(time * 2.1 + agent.seed) * 0.012;
-    agent.bob.position.y = bob - agent.sit * 0.22;
-    agent.head.rotation.z = agent.phase === "wait" ? Math.sin(time * 1.4 + agent.seed) * 0.1 : 0;
-    agent.head.rotation.x = agent.phase === "wait" ? -0.18 : agent.phase === "work" ? 0.12 : 0;
-    const blink = Math.sin(time * 2.2 + agent.seed) > 0.985 ? 0.15 : 1;
+    const bob = walking
+      ? Math.abs(Math.sin(time * 9 + agent.seed)) * 0.045
+      : (reduceMotion ? 0 : Math.sin(time * 2.1 + agent.seed) * 0.012);
+    agent.bob.position.y = bob - agent.sit * 0.22 + (agent.phase === "work" && !reduceMotion ? Math.sin(time * 16 + agent.seed) * 0.012 : 0);
+    if (agent.phase === "wait") {
+      agent.head.rotation.x = -0.28;
+      agent.head.rotation.z = reduceMotion ? 0 : Math.sin(time * 1.15 + agent.seed) * 0.14;
+    } else if (agent.phase === "work") {
+      agent.head.rotation.x = 0.18;
+      agent.head.rotation.z = 0;
+    } else if (stretch > 0.2) {
+      agent.head.rotation.x = -stretch * 0.35;
+      agent.head.rotation.z = 0;
+    } else {
+      agent.head.rotation.x = 0;
+      agent.head.rotation.z = 0;
+    }
+    const blink = !reduceMotion && Math.sin(time * 2.2 + agent.seed) > 0.985 ? 0.15 : 1;
     agent.eyeL.scale.y = blink;
     agent.eyeR.scale.y = blink;
-    if (agent.ring.visible) agent.ring.rotation.z += dt * 1.4;
+    if (agent.ring.visible && !reduceMotion) agent.ring.rotation.z += dt * 0.8;
 
-    const bright = agent.phase === "work" ? 1 : agent.phase === "wait" ? 0.72 : 0.3;
-    agent.screenMat.color.setScalar(bright);
-    agent.glow.material.opacity = agent.phase === "work"
-      ? 0.22 + Math.sin(time * 3 + agent.seed) * 0.08
-      : agent.phase === "wait" ? 0.12 : 0.025;
+    if (agent.phase === "rest" && !walking && !agent.pendingPath) {
+      const onSofa = agent.sofa && sitTarget > 0.2;
+      const goalX = onSofa ? agent.sofa.x : agent.rest.x;
+      const goalZ = onSofa ? agent.sofa.z : agent.rest.z;
+      const goalY = onSofa ? 0.2 : 0;
+      const glide = Math.min(1, dt * 2.4);
+      agent.root.position.x += (goalX - agent.root.position.x) * glide;
+      agent.root.position.z += (goalZ - agent.root.position.z) * glide;
+      agent.root.position.y += (goalY - agent.root.position.y) * glide;
+    } else if (!walking) {
+      agent.root.position.y += (0 - agent.root.position.y) * Math.min(1, dt * 4);
+    }
+
+    const map = agent.screenMat.map;
+    if (agent.phase === "work" && !reduceMotion) {
+      map.offset.y = (time * 0.55 + agent.seed) % 1;
+      const flick = 0.62 + 0.38 * (0.5 + 0.5 * Math.sin(time * 24 + agent.seed));
+      agent.screenMat.color.setScalar(flick);
+      agent.glow.material.opacity = 0.16 + 0.2 * Math.abs(Math.sin(time * 8 + agent.seed));
+    } else {
+      map.offset.y = 0;
+      const bright = agent.phase === "wait" ? 0.72 : 0.3;
+      agent.screenMat.color.setScalar(bright);
+      agent.glow.material.opacity = agent.phase === "wait" ? 0.12 : 0.025;
+    }
   }
 
   function turnToward(agent, yaw, dt) {
@@ -362,6 +451,19 @@ export function start(container, hooks) {
 
     const armL = limbPivot(0.34, limb);
     const armR = limbPivot(-0.34, limb);
+    const mug = new THREE.Group();
+    mug.position.set(0, -0.34, 0.08);
+    mug.visible = false;
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.042, 0.075, 8), mugMat);
+    const steamMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4, depthWrite: false });
+    const steam = [0, 1, 2].map((index) => {
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 6), steamMat.clone());
+      puff.position.set((index - 1) * 0.015, 0.08, 0);
+      mug.add(puff);
+      return puff;
+    });
+    mug.add(cup);
+    armR.add(mug);
     bob.add(armL, armR);
     const leftLeg = legPivot(0.13, limb);
     const rightLeg = legPivot(-0.13, limb);
@@ -380,8 +482,7 @@ export function start(container, hooks) {
     const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
     eyeR.position.set(0.12, 0.03, 0.32);
     head.add(eyeL, eyeR);
-    if (def.accessory === "headphones" && !def.gm) addHeadphones(head, eyeMat);
-    else addAntenna(head, eyeMat, def.gm);
+    addSignature(head, bob, armL, def, eyeMat);
     bob.add(head);
 
     const shadow = new THREE.Mesh(shadowGeo, new THREE.MeshBasicMaterial({
@@ -416,7 +517,7 @@ export function start(container, hooks) {
     nameAnchor.className = "label-anchor";
     const nameEl = document.createElement("div");
     nameEl.className = "nametag";
-    nameEl.innerHTML = `<span class="full"></span><span class="mini"></span>`;
+    nameEl.innerHTML = `<span class="avatar">${robotAvatar(def)}</span><span class="full"></span><span class="mini"></span>`;
     nameAnchor.appendChild(nameEl);
     nameEl.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -451,6 +552,9 @@ export function start(container, hooks) {
       head,
       armL,
       armR,
+      mug,
+      steam,
+      sofa: SOFA_SEATS[def.id] || null,
       thighL: leftLeg.thigh,
       thighR: rightLeg.thigh,
       shinL: leftLeg.shin,
@@ -501,6 +605,59 @@ export function start(container, hooks) {
     shinMesh.position.y = -0.08;
     shin.add(shinMesh);
     return { hip, thigh, shin };
+  }
+
+  function addSignature(head, bob, arm, def, eyeMat) {
+    if (def.id === "claude") addHeadphones(head, eyeMat);
+    else if (def.id !== "threads_editor") addAntenna(head, eyeMat, def.gm);
+    const held = new THREE.Group();
+    held.position.set(0, -0.34, 0.12);
+    if (def.id === "dashen") {
+      const knot = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.04), goldMat);
+      knot.position.set(0, 0.5, 0.18);
+      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.22, 0.03), goldMat);
+      tie.position.set(0, 0.34, 0.18);
+      bob.add(knot, tie);
+    } else if (def.id === "finance") {
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.2, 0.04), frameMat);
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.06), new THREE.MeshBasicMaterial({ color: def.accent }));
+      screen.position.set(0, 0.04, 0.03);
+      held.add(body, screen);
+      arm.add(held);
+    } else if (def.id === "threads_editor") {
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0xf7f9fc }));
+      dome.position.y = 0.02;
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.035, 8, 18), eyeMat);
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = 0.02;
+      head.add(dome, rim);
+    } else if (def.id === "sudajiang") {
+      const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.16, 10), eyeMat);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 8), frameMat);
+      cap.position.y = 0.1;
+      held.add(jar, cap);
+      arm.add(held);
+    } else if (def.id === "job" || def.id === "restaurant_ai") {
+      const board = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.02), new THREE.MeshLambertMaterial({ color: 0xf4f7fb }));
+      const clip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.03, 0.025), eyeMat);
+      clip.position.y = 0.1;
+      clip.position.z = 0.01;
+      held.add(board, clip);
+      arm.add(held);
+    } else if (def.id === "dip_sauce") {
+      const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.04, 10), new THREE.MeshLambertMaterial({ color: 0xfff4c2 }));
+      const shaker = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.12, 8), eyeMat);
+      shaker.position.set(0.08, 0.06, 0);
+      held.add(dish, shaker);
+      arm.add(held);
+    } else if (def.id === "claude") {
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.015, 0.14), frameMat);
+      const lid = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.012, 0.14), eyeMat);
+      lid.position.y = 0.02;
+      lid.rotation.x = -0.7;
+      held.add(base, lid);
+      arm.add(held);
+    }
   }
 
   function addAntenna(head, eyeMat, gm) {
@@ -676,19 +833,111 @@ export function start(container, hooks) {
     const bin = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.22, 10), frameMat);
     bin.position.set(-7.55, 0.11, 0.4);
     scene.add(bin);
+    addDust();
+    addClock();
+  }
+
+  function addDust() {
+    const count = 28;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i += 1) {
+      positions[i * 3] = -7.5 + Math.random() * 15;
+      positions[i * 3 + 1] = 0.4 + Math.random() * 1.8;
+      positions[i * 3 + 2] = -5 + Math.random() * 9;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    dust = new THREE.Points(geo, new THREE.PointsMaterial({
+      color: 0xb7d4ff,
+      size: 0.045,
+      transparent: true,
+      opacity: 0.55,
+      depthWrite: false,
+    }));
+    scene.add(dust);
+  }
+
+  function addClock() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 180;
+    canvas.height = 80;
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.52), new THREE.MeshBasicMaterial({ map: tex }));
+    face.position.set(-6.35, 1.02, -5.62);
+    scene.add(face);
+    const frame = mesh(1.28, 0.64, 0.06, 0.04, frameMat);
+    frame.position.set(-6.35, 1.02, -5.66);
+    scene.add(frame);
+    clockFace = { canvas, tex };
+    paintClock();
+  }
+
+  function paintClock() {
+    if (!clockFace) return;
+    const now = new Date();
+    const stamp = new Intl.DateTimeFormat("zh-TW", {
+      timeZone: "Asia/Taipei",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).format(now);
+    if (stamp === clockStamp) return;
+    clockStamp = stamp;
+    const ctx = clockFace.canvas.getContext("2d");
+    ctx.fillStyle = "#102848";
+    ctx.fillRect(0, 0, 180, 80);
+    ctx.fillStyle = "#d7ecff";
+    ctx.font = "700 36px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(stamp, 90, 40);
+    clockFace.tex.needsUpdate = true;
+  }
+
+  function stepAmbient(time) {
+    if (reduceMotion) return;
+    for (const plant of plants) {
+      const leaves = plant.userData.leaves;
+      if (leaves) leaves.rotation.z = Math.sin(time * 0.8 + plant.position.x) * 0.06;
+    }
+    blinkLights.forEach((bulb, index) => {
+      const on = Math.sin(time * 2.2 + index * 1.7) > 0.35;
+      bulb.material.color.setScalar(on ? 1 : 0.25);
+    });
+    chartTextures.forEach((tex, index) => {
+      tex.offset.y = (time * 0.07 + index * 0.17) % 1;
+    });
+    if (dust) {
+      const pos = dust.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i += 1) {
+        let y = pos.getY(i) + 0.008;
+        if (y > 2.3) y = 0.35;
+        pos.setY(i, y);
+      }
+      pos.needsUpdate = true;
+    }
+    if (time - clockStampTime > 1) {
+      clockStampTime = time;
+      paintClock();
+    }
   }
 
   function addPlant(x, z, scale) {
     const group = new THREE.Group();
     const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * scale, 0.12 * scale, 0.18 * scale, 10), potMat);
     pot.position.y = 0.09 * scale;
+    const leaves = new THREE.Group();
     const a = new THREE.Mesh(new THREE.SphereGeometry(0.22 * scale, 12, 10), leafMat);
     a.position.y = 0.36 * scale;
     a.scale.y = 0.85;
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.15 * scale, 10, 8), leafMat2);
     b.position.set(0.1 * scale, 0.46 * scale, 0.02 * scale);
-    group.add(pot, a, b);
+    leaves.add(a, b);
+    group.add(pot, leaves);
     group.position.set(x, 0, z);
+    group.userData.leaves = leaves;
+    plants.push(group);
     scene.add(group);
   }
 
@@ -740,6 +989,15 @@ export function start(container, hooks) {
       );
       book.position.set(x - w / 2 + 0.18 + i * 0.2, y + h / 2 + 0.03, z);
       scene.add(book);
+      if (i % 3 === 0) {
+        const bulb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.035, 8, 8),
+          new THREE.MeshBasicMaterial({ color: colors[i % colors.length] }),
+        );
+        bulb.position.set(book.position.x, y + h + 0.08, z);
+        blinkLights.push(bulb);
+        scene.add(bulb);
+      }
     }
   }
 
@@ -751,6 +1009,7 @@ export function start(container, hooks) {
       new THREE.MeshBasicMaterial({ map: makeChartTexture(variant) }),
     );
     screen.position.set(x, y, z + 0.04);
+    chartTextures.push(screen.material.map);
     scene.add(frame, screen);
   }
 
@@ -763,28 +1022,29 @@ export function start(container, hooks) {
     let pinchDist = 0;
 
     dom.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      if (event.pointerType === "touch") {
-        if (pointers.size === 2) pinchDist = pointerDistance();
+      if (pointers.size >= 2) {
+        dragging = false;
+        pinchDist = pointerDistance();
         return;
       }
-      if (event.button !== 0) return;
       dragging = true;
       moved = 0;
       lastX = event.clientX;
       lastY = event.clientY;
-      dom.setPointerCapture(event.pointerId);
+      if (event.pointerType === "mouse") dom.setPointerCapture(event.pointerId);
     });
 
     dom.addEventListener("pointermove", (event) => {
       if (pointers.has(event.pointerId)) {
         pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       }
-      if (event.pointerType === "touch" && pointers.size >= 2) {
-        event.preventDefault();
+      if (pointers.size >= 2) {
+        if (event.pointerType === "touch") event.preventDefault();
         const dist = pointerDistance();
         if (pinchDist > 0 && dist > 0) {
-          cam.radius = THREE.MathUtils.clamp(cam.radius * (pinchDist / dist), 10, 34);
+          cam.radius = THREE.MathUtils.clamp(cam.radius * (pinchDist / dist), 12, 36);
           userMoved = true;
           applyCamera();
         }
@@ -800,33 +1060,33 @@ export function start(container, hooks) {
       lastX = event.clientX;
       lastY = event.clientY;
       moved += Math.abs(dx) + Math.abs(dy);
-      if (moved > 4) userMoved = true;
+      if (event.pointerType === "touch") event.preventDefault();
+      if (moved > 3) userMoved = true;
       cam.phi -= dx * 0.005;
-      cam.theta = THREE.MathUtils.clamp(cam.theta + dy * 0.0035, 0.4, 1.05);
+      cam.theta = THREE.MathUtils.clamp(cam.theta + dy * 0.0035, 0.42, 1.02);
       applyCamera();
     });
 
     const finish = (event) => {
       const start = pointers.get(event.pointerId);
       pointers.delete(event.pointerId);
-      if (event.pointerType === "touch") {
-        if (pointers.size < 2) pinchDist = 0;
-        if (start && pointers.size === 0) {
-          const dx = event.clientX - start.x;
-          const dy = event.clientY - start.y;
-          if (dx * dx + dy * dy < 64) selectAt(event.clientX, event.clientY);
-        }
-        return;
+      const wasDragging = dragging;
+      const travel = moved;
+      if (pointers.size < 2) pinchDist = 0;
+      if (pointers.size === 0) {
+        dragging = false;
+        moved = 0;
       }
-      if (dragging && moved < 6) selectAt(event.clientX, event.clientY);
-      dragging = false;
+      if (wasDragging && start && travel < 8 && pointers.size === 0) {
+        selectAt(event.clientX, event.clientY);
+      }
     };
     dom.addEventListener("pointerup", finish);
     dom.addEventListener("pointercancel", finish);
     dom.addEventListener("wheel", (event) => {
       event.preventDefault();
       userMoved = true;
-      cam.radius = THREE.MathUtils.clamp(cam.radius * (event.deltaY > 0 ? 1.08 : 0.92), 10, 34);
+      cam.radius = THREE.MathUtils.clamp(cam.radius * (event.deltaY > 0 ? 1.06 : 0.94), 12, 36);
       applyCamera();
     }, { passive: false });
 
@@ -968,6 +1228,8 @@ function makeScreenTexture(def, accent) {
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
   return tex;
 }
 
@@ -992,6 +1254,8 @@ function makeChartTexture(variant) {
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
   return tex;
 }
 

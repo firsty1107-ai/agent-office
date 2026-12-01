@@ -1,4 +1,5 @@
 import { AGENTS, AGENT_BY_ID, STATUS_PILL, replyHref } from "./agents.js";
+import { robotAvatar } from "./avatars.js";
 
 const POLL_MS = 60_000;
 const STATUSES = new Set(["工作中", "等子安", "待命"]);
@@ -99,7 +100,7 @@ function renderCards() {
     const waiting = rec.status === "等子安";
     return `<li><article class="card${selected}" data-id="${agent.id}" style="--accent:${agent.accent}">
       <button class="card-hit" type="button" data-id="${agent.id}">
-        <span class="swatch" aria-hidden="true"></span>
+        <span class="avatar">${robotAvatar(agent)}</span>
         <span class="who">${esc(rec.name)}</span>
         ${badge(rec.status)}
         <span class="doing">${esc(oneLiner(rec))}</span>
@@ -122,7 +123,7 @@ function renderDetail(scrollMode) {
   const rec = records[selectedId];
   detailEl.innerHTML = `<article class="detail-card" style="--accent:${agent.accent}">
     <div class="detail-top">
-      <span class="swatch" aria-hidden="true"></span>
+      <span class="avatar avatar-lg">${robotAvatar(agent)}</span>
       <h3>${esc(rec.name)}</h3>
       ${badge(rec.status)}
     </div>
@@ -192,6 +193,7 @@ function showFallback() {
   const note = document.getElementById("webgl-fallback");
   note.hidden = false;
   document.getElementById("scene-root").hidden = true;
+  document.getElementById("reset-view").hidden = true;
 }
 
 function webglOk() {
@@ -249,6 +251,9 @@ function bootOffice() {
     }))
     .then((handle) => {
       office = handle;
+      const reset = document.getElementById("reset-view");
+      reset.hidden = false;
+      reset.addEventListener("click", () => handle.resetView());
       if (selectedId) office.setSelected(selectedId);
       if (records) office.setData(records, { demo });
     })
