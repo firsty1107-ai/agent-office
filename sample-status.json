@@ -1,0 +1,75 @@
+{
+  "$schema": "./status.schema.json",
+  "dashen": {
+    "name": "大神",
+    "status": "工作中",
+    "doing": "看每個人的進度，排今天先做的事",
+    "today_result": "今天的順序排好了",
+    "waiting_for": "",
+    "updated_at": "2026-12-01T09:10:00+08:00"
+  },
+  "job": {
+    "name": "求職專員",
+    "status": "等子安",
+    "doing": "整理這週可以投的職缺",
+    "today_result": "列出 6 則適合的職缺",
+    "waiting_for": "請子安勾選想投的方向",
+    "updated_at": "2026-12-01T09:20:00+08:00"
+  },
+  "threads_editor": {
+    "name": "外送日記小編",
+    "status": "工作中",
+    "doing": "寫今天的外送日記",
+    "today_result": "貼文草稿寫好了",
+    "waiting_for": "",
+    "updated_at": "2026-12-01T09:00:00+08:00"
+  },
+  "finance": {
+    "name": "理財管家",
+    "status": "待命",
+    "doing": "",
+    "today_result": "",
+    "waiting_for": "",
+    "updated_at": "2026-12-01T08:40:00+08:00"
+  },
+  "claude": {
+    "name": "Claude",
+    "status": "工作中",
+    "doing": "把會議紀錄整理成待辦",
+    "today_result": "待辦分成三項了",
+    "waiting_for": "",
+    "updated_at": "2026-12-01T09:05:00+08:00"
+  },
+  "sudajiang": {
+    "name": "蘇大醬品牌專員",
+    "status": "等子安",
+    "doing": "擬這週的品牌短文",
+    "today_result": "寫了兩則文案",
+    "waiting_for": "請子安選一則可以發出的",
+    "updated_at": "2026-12-01T09:18:00+08:00"
+  },
+  "dip_sauce": {
+    "name": "沾粉醬料商機專員",
+    "status": "待命",
+    "doing": "",
+    "today_result": "",
+    "waiting_for": "",
+    "updated_at": "2026-12-01T08:30:00+08:00"
+  },
+  "restaurant_ai": {
+    "name": "餐廳AI叫貨對帳專員",
+    "status": "工作中",
+    "doing": "核對今天的叫貨單",
+    "today_result": "三筆數量對上了",
+    "waiting_for": "",
+    "updated_at": "2026-12-01T09:12:00+08:00"
+  },
+  "threads": {
+    "account": "@eveny741107",
+    "name": "小安的外送日記",
+    "followers": 1284,
+    "views_yesterday": 8600,
+    "reach_today": 2180,
+    "updated_at": "2026-12-01T09:00:00+08:00"
+  }
+}
