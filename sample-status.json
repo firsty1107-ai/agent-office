@@ -6,7 +6,8 @@
     "doing": "看每個人的進度，排今天先做的事",
     "today_result": "今天的順序排好了",
     "waiting_for": "",
-    "updated_at": "2026-12-01T09:10:00+08:00"
+    "updated_at": "2026-12-01T09:10:00+08:00",
+    "agent_id": "c2650d00-9535-4d5a-b062-ab33e888b81e"
   },
   "job": {
     "name": "求職專員",
@@ -14,7 +15,8 @@
     "doing": "整理這週可以投的職缺",
     "today_result": "列出 6 則適合的職缺",
     "waiting_for": "請子安勾選想投的方向",
-    "updated_at": "2026-12-01T09:20:00+08:00"
+    "updated_at": "2026-12-01T09:20:00+08:00",
+    "agent_id": "6a6f36a4-0719-4bbe-82b1-c4e911c1391d"
   },
   "threads_editor": {
     "name": "外送日記小編",
@@ -22,7 +24,8 @@
     "doing": "寫今天的外送日記",
     "today_result": "貼文草稿寫好了",
     "waiting_for": "",
-    "updated_at": "2026-12-01T09:00:00+08:00"
+    "updated_at": "2026-12-01T09:00:00+08:00",
+    "agent_id": "89fcade4-2b41-4118-a1b9-8812daf40ed7"
   },
   "finance": {
     "name": "理財管家",
@@ -30,7 +33,8 @@
     "doing": "",
     "today_result": "",
     "waiting_for": "",
-    "updated_at": "2026-12-01T08:40:00+08:00"
+    "updated_at": "2026-12-01T08:40:00+08:00",
+    "agent_id": "4085562f-5363-4e71-aa1b-ba4485e7f538"
   },
   "claude": {
     "name": "Claude",
@@ -38,7 +42,8 @@
     "doing": "把會議紀錄整理成待辦",
     "today_result": "待辦分成三項了",
     "waiting_for": "",
-    "updated_at": "2026-12-01T09:05:00+08:00"
+    "updated_at": "2026-12-01T09:05:00+08:00",
+    "agent_id": "a191f161-322f-4134-9f52-92f1b27ffec1"
   },
   "sudajiang": {
     "name": "蘇大醬品牌專員",
@@ -46,7 +51,8 @@
     "doing": "擬這週的品牌短文",
     "today_result": "寫了兩則文案",
     "waiting_for": "請子安選一則可以發出的",
-    "updated_at": "2026-12-01T09:18:00+08:00"
+    "updated_at": "2026-12-01T09:18:00+08:00",
+    "agent_id": "3062e109-c0cb-4576-ba33-838a84c0de05"
   },
   "dip_sauce": {
     "name": "沾粉醬料商機專員",
@@ -54,7 +60,8 @@
     "doing": "",
     "today_result": "",
     "waiting_for": "",
-    "updated_at": "2026-12-01T08:30:00+08:00"
+    "updated_at": "2026-12-01T08:30:00+08:00",
+    "agent_id": "cba6bb9b-874d-4963-974f-de7428006fc7"
   },
   "restaurant_ai": {
     "name": "餐廳AI叫貨對帳專員",
@@ -62,7 +69,8 @@
     "doing": "核對今天的叫貨單",
     "today_result": "三筆數量對上了",
     "waiting_for": "",
-    "updated_at": "2026-12-01T09:12:00+08:00"
+    "updated_at": "2026-12-01T09:12:00+08:00",
+    "agent_id": "470c8904-20ad-4b65-9545-e7cb85b71ede"
   },
   "threads": {
     "account": "@eveny741107",

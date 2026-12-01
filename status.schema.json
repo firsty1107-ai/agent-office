@@ -32,9 +32,14 @@
     "agent": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "status", "doing", "today_result", "waiting_for", "updated_at"],
+      "required": ["name", "agent_id", "status", "doing", "today_result", "waiting_for", "updated_at"],
       "properties": {
         "name": { "type": "string", "description": "畫面上的名字，請維持原名。" },
+        "agent_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "description": "Grok Bot 裡這位助理的 id。用來打開 grokbot://app/v1/agent?id=... 。不要改。"
+        },
         "status": {
           "type": "string",
           "enum": ["工作中", "等子安", "待命"],
@@ -51,28 +56,28 @@
       }
     },
     "dashen": {
-      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "大神" } } }]
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "大神" }, "agent_id": { "const": "c2650d00-9535-4d5a-b062-ab33e888b81e" } } }]
     },
     "job": {
-      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "求職專員" } } }]
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "求職專員" }, "agent_id": { "const": "6a6f36a4-0719-4bbe-82b1-c4e911c1391d" } } }]
     },
     "threads_editor": {
-      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "外送日記小編" } } }]
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "外送日記小編" }, "agent_id": { "const": "89fcade4-2b41-4118-a1b9-8812daf40ed7" } } }]
     },
     "finance": {
-      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "理財管家" } } }]
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "理財管家" }, "agent_id": { "const": "4085562f-5363-4e71-aa1b-ba4485e7f538" } } }]
     },
     "claude": {
-      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "Claude" } } }]
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "Claude" }, "agent_id": { "const": "a191f161-322f-4134-9f52-92f1b27ffec1" } } }]
     },
     "sudajiang": {
-      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "蘇大醬品牌專員" } } }]
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "蘇大醬品牌專員" }, "agent_id": { "const": "3062e109-c0cb-4576-ba33-838a84c0de05" } } }]
     },
     "dip_sauce": {
-      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "沾粉醬料商機專員" } } }]
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "沾粉醬料商機專員" }, "agent_id": { "const": "cba6bb9b-874d-4963-974f-de7428006fc7" } } }]
     },
     "restaurant_ai": {
-      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "餐廳AI叫貨對帳專員" } } }]
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "餐廳AI叫貨對帳專員" }, "agent_id": { "const": "470c8904-20ad-4b65-9545-e7cb85b71ede" } } }]
     },
     "threads": {
       "type": "object",

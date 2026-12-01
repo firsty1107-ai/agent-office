@@ -4,6 +4,7 @@
 export const AGENTS = [
   {
     id: "dashen",
+    agentId: "c2650d00-9535-4d5a-b062-ab33e888b81e",
     name: "大神",
     short: "大神",
     accent: "#ffd15c",
@@ -16,6 +17,7 @@ export const AGENTS = [
   },
   {
     id: "job",
+    agentId: "6a6f36a4-0719-4bbe-82b1-c4e911c1391d",
     name: "求職專員",
     short: "求職",
     accent: "#3ce0ff",
@@ -28,6 +30,7 @@ export const AGENTS = [
   },
   {
     id: "threads_editor",
+    agentId: "89fcade4-2b41-4118-a1b9-8812daf40ed7",
     name: "外送日記小編",
     short: "外送",
     accent: "#ff4d8d",
@@ -40,6 +43,7 @@ export const AGENTS = [
   },
   {
     id: "finance",
+    agentId: "4085562f-5363-4e71-aa1b-ba4485e7f538",
     name: "理財管家",
     short: "理財",
     accent: "#3dffb0",
@@ -52,6 +56,7 @@ export const AGENTS = [
   },
   {
     id: "claude",
+    agentId: "a191f161-322f-4134-9f52-92f1b27ffec1",
     name: "Claude",
     short: "Claude",
     accent: "#ff8a4a",
@@ -64,6 +69,7 @@ export const AGENTS = [
   },
   {
     id: "sudajiang",
+    agentId: "3062e109-c0cb-4576-ba33-838a84c0de05",
     name: "蘇大醬品牌專員",
     short: "蘇大醬",
     accent: "#ff5a7a",
@@ -76,6 +82,7 @@ export const AGENTS = [
   },
   {
     id: "dip_sauce",
+    agentId: "cba6bb9b-874d-4963-974f-de7428006fc7",
     name: "沾粉醬料商機專員",
     short: "沾粉",
     accent: "#ffe14a",
@@ -88,6 +95,7 @@ export const AGENTS = [
   },
   {
     id: "restaurant_ai",
+    agentId: "470c8904-20ad-4b65-9545-e7cb85b71ede",
     name: "餐廳AI叫貨對帳專員",
     short: "叫貨",
     accent: "#7aa2ff",
@@ -101,6 +109,10 @@ export const AGENTS = [
 ];
 
 export const AGENT_BY_ID = Object.fromEntries(AGENTS.map((agent) => [agent.id, agent]));
+
+export function replyHref(agentId) {
+  return `grokbot://app/v1/agent?id=${agentId}`;
+}
 
 export const STATUS_PILL = {
   工作中: { text: "工作中", cls: "work" },

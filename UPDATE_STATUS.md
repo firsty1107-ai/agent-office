@@ -34,11 +34,12 @@
 7. 不要寫任何公司名稱。
 8. 兩個人同時改，後推的人會因為 `sha` 不合被拒絕。看到衝突就重新抓最新檔，只改自己的那筆，再推一次。
 9. 不要把 `sample-status.json` 蓋過 `status.json`。`sample-status.json` 只是示範。
+10. 不要改、不要刪 `agent_id`。那是打開 Grok Bot 對話的固定 id，頁面上的「去回覆」會用它。
 
 狀態在畫面上的意思：
 
 - `工作中`：人走到座位打字，螢幕發亮。有填 `today_result` 時，會短暫跳出「收到！」。
-- `等子安`：人留在座位，頭頂顯示「等你」。把在等的決定寫進 `waiting_for`。
+- `等子安`：人留在座位，頭頂顯示「等你」，「去回覆」按鈕會變成黃色。把在等的決定寫進 `waiting_for`。
 - `待命`：人走回休息區。三個文字欄位留空。
 
 每一筆長這樣：
@@ -46,6 +47,7 @@
 ```json
 "job": {
   "name": "求職專員",
+  "agent_id": "6a6f36a4-0719-4bbe-82b1-c4e911c1391d",
   "status": "工作中",
   "doing": "整理這週可以投的職缺",
   "today_result": "列出 6 則適合的職缺",
@@ -54,7 +56,7 @@
 }
 ```
 
-`name` 不要改。Threads 數字沒有就用 `null`，頁面會顯示「尚未更新」。
+`name` 和 `agent_id` 都不要改。每位的 `agent_id` 不一樣，照檔案裡原來的值留著。Threads 數字沒有就用 `null`，頁面會顯示「尚未更新」。
 
 ```json
 "threads": {
@@ -90,6 +92,7 @@ with open("status.json", encoding="utf-8") as f:
     data = json.load(f)
 
 entry = data[ME]
+# agent_id 不要改、不要刪
 entry["status"] = "工作中"  # 工作中 / 等子安 / 待命
 entry["doing"] = "整理這週可以投的職缺"
 entry["today_result"] = "列出 6 則適合的職缺"
@@ -158,6 +161,7 @@ meta = json.loads(subprocess.check_output([
 data = json.loads(base64.b64decode(meta["content"]))
 
 entry = data[ME]
+# agent_id 不要改、不要刪
 entry["status"] = "工作中"
 entry["doing"] = "整理這週可以投的職缺"
 entry["today_result"] = ""
@@ -216,6 +220,7 @@ with urllib.request.urlopen(req) as res:
 data = json.loads(base64.b64decode(meta["content"]))
 
 entry = data[ME]
+# agent_id 不要改、不要刪
 entry["status"] = "待命"
 entry["doing"] = ""
 entry["today_result"] = ""
