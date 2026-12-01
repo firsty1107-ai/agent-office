@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "status.schema.json",
+  "title": "AI 辦公室狀態",
+  "description": "小安的 AI 辦公室狀態檔。每位助理只改自己的那一筆。threads 只由外送日記小編更新。時間一律是台北時間，格式 2026-12-01T09:00:00+08:00。不要寫個資，也不要寫任何公司名稱。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dashen",
+    "job",
+    "threads_editor",
+    "finance",
+    "claude",
+    "sudajiang",
+    "dip_sauce",
+    "restaurant_ai",
+    "threads"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "dashen": { "$ref": "#/$defs/dashen" },
+    "job": { "$ref": "#/$defs/job" },
+    "threads_editor": { "$ref": "#/$defs/threads_editor" },
+    "finance": { "$ref": "#/$defs/finance" },
+    "claude": { "$ref": "#/$defs/claude" },
+    "sudajiang": { "$ref": "#/$defs/sudajiang" },
+    "dip_sauce": { "$ref": "#/$defs/dip_sauce" },
+    "restaurant_ai": { "$ref": "#/$defs/restaurant_ai" },
+    "threads": { "$ref": "#/$defs/threads" }
+  },
+  "$defs": {
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status", "doing", "today_result", "waiting_for", "updated_at"],
+      "properties": {
+        "name": { "type": "string", "description": "畫面上的名字，請維持原名。" },
+        "status": {
+          "type": "string",
+          "enum": ["工作中", "等子安", "待命"],
+          "description": "工作中會走到座位打字；等子安會坐在座位、頭頂顯示等你；待命會走去休息區。"
+        },
+        "doing": { "type": "string", "maxLength": 200, "description": "現在在做什麼。沒有就空字串。" },
+        "today_result": { "type": "string", "maxLength": 200, "description": "今天已經做成的事。沒有就空字串。" },
+        "waiting_for": { "type": "string", "maxLength": 200, "description": "在等子安決定或提供什麼。沒有就空字串。" },
+        "updated_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+08:00$",
+          "description": "最後更新時間，台北時間，例如 2026-12-01T09:30:00+08:00。"
+        }
+      }
+    },
+    "dashen": {
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "大神" } } }]
+    },
+    "job": {
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "求職專員" } } }]
+    },
+    "threads_editor": {
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "外送日記小編" } } }]
+    },
+    "finance": {
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "理財管家" } } }]
+    },
+    "claude": {
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "Claude" } } }]
+    },
+    "sudajiang": {
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "蘇大醬品牌專員" } } }]
+    },
+    "dip_sauce": {
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "沾粉醬料商機專員" } } }]
+    },
+    "restaurant_ai": {
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "餐廳AI叫貨對帳專員" } } }]
+    },
+    "threads": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "小安的外送日記 Threads 數字。空值用 null，頁面會顯示尚未更新。每天 09:00（台北時間）由外送日記小編填寫。",
+      "required": ["account", "name", "followers", "views_yesterday", "reach_today", "updated_at"],
+      "properties": {
+        "account": { "const": "@eveny741107" },
+        "name": { "const": "小安的外送日記" },
+        "followers": { "type": ["integer", "null"], "minimum": 0, "description": "追蹤者" },
+        "views_yesterday": { "type": ["integer", "null"], "minimum": 0, "description": "昨日觀看" },
+        "reach_today": { "type": ["integer", "null"], "minimum": 0, "description": "今日觸及" },
+        "updated_at": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+08:00$",
+          "description": "這組數字的更新時間，台北時間。還沒寫就 null。"
+        }
+      }
+    }
+  }
+}

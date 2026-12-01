@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070e1c">
+  <title>小安的 AI 辦公室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%23070e1c'/%3E%3Crect x='10' y='16' width='44' height='32' rx='12' fill='white'/%3E%3Crect x='16' y='26' width='32' height='12' rx='6' fill='%23141a24'/%3E%3Ccircle cx='26' cy='32' r='2.4' fill='%233ce0ff'/%3E%3Ccircle cx='38' cy='32' r='2.4' fill='%23ff4d8d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>小安的 AI 辦公室</h1>
+        <p class="sub">八位助理現在在忙、在等，還是在休息。</p>
+      </div>
+      <div class="sync">
+        <span id="sync-dot" class="dot"></span>
+        <span id="sync-label">讀取中…</span>
+      </div>
+    </header>
+
+    <section class="stage" aria-label="辦公室">
+      <div class="threads" id="threads">
+        <div class="threads-head">
+          <h2>Threads 數字</h2>
+          <span>@eveny741107</span>
+        </div>
+        <div class="metrics">
+          <article class="metric pink" data-key="followers">
+            <span class="k">追蹤者</span>
+            <span class="v is-empty">尚未更新</span>
+            <span class="meter is-empty" aria-hidden="true"></span>
+          </article>
+          <article class="metric green" data-key="views_yesterday">
+            <span class="k">昨日觀看</span>
+            <span class="v is-empty">尚未更新</span>
+            <span class="meter is-empty" aria-hidden="true"></span>
+          </article>
+          <article class="metric cyan" data-key="reach_today">
+            <span class="k">今日觸及</span>
+            <span class="v is-empty">尚未更新</span>
+            <span class="meter is-empty" aria-hidden="true"></span>
+          </article>
+        </div>
+        <p class="threads-foot">
+          <span>小安的外送日記</span>
+          <span>外送日記小編每天 09:00 更新</span>
+          <span id="threads-time">更新時間：尚未更新</span>
+        </p>
+      </div>
+      <div class="scene-wrap">
+        <div id="scene-root"></div>
+        <p id="webgl-fallback" class="webgl-fallback" hidden>這個瀏覽器沒辦法顯示 3D 辦公室，下面的卡片一樣可以看狀態。</p>
+      </div>
+      <p class="hint">
+        <span class="hint-desk">點角色或下方卡片看詳細。滑鼠拖曳可旋轉，滾輪可縮放。</span>
+        <span class="hint-touch">點角色或下方卡片看詳細。單指可上下滑動頁面。</span>
+      </p>
+    </section>
+
+    <section id="detail" class="detail" aria-live="polite">
+      <p class="detail-empty">點辦公室裡的角色，或點下面的卡片，看狀態、在做什麼、今天成果、在等子安什麼。</p>
+    </section>
+
+    <section aria-labelledby="roster-title">
+      <h2 id="roster-title">助理名單</h2>
+      <ul id="card-list" class="cards"></ul>
+    </section>
+
+    <footer>
+      <p>狀態檔每 60 秒重新讀取。外送日記小編每天 09:00（台北時間）寫入 Threads 數字。數字是空的會顯示「尚未更新」。</p>
+    </footer>
+    <noscript class="noscript">請開啟 JavaScript，才能看見辦公室與狀態。</noscript>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
