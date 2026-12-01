@@ -21,10 +21,10 @@
   "threads_editor": {
     "name": "外送日記小編",
     "status": "等子安",
-    "doing": "每兩小時巡 Threads 留言並自動回覆",
-    "today_result": "12/1 08:06 回覆 1 則留言（硬幣那篇）；11/30 共回 16 則留言",
-    "waiting_for": "子安提供 AI 標籤截圖／連結；11/29 的 5 則巡貼留言草稿等子安說「發」",
-    "updated_at": "2026-12-01T08:39:33+08:00",
+    "doing": "12/1 觸及率日報已交，持續每兩小時巡留言",
+    "today_result": "11/30 瀏覽 1,622，粉絲 4；12/1 08:06 回覆 1 則（硬幣那篇）",
+    "waiting_for": "子安提供 AI 標籤截圖／連結；硬幣篇 3 則留言草稿與 11/29 巡貼草稿等他說「發」",
+    "updated_at": "2026-12-01T09:23:41+08:00",
     "agent_id": "89fcade4-2b41-4118-a1b9-8812daf40ed7"
   },
   "finance": {
@@ -75,9 +75,9 @@
   "threads": {
     "account": "@eveny741107",
     "name": "小安的外送日記",
-    "followers": null,
-    "views_yesterday": null,
+    "followers": 4,
+    "views_yesterday": 1622,
     "reach_today": null,
-    "updated_at": null
+    "updated_at": "2026-12-01T09:23:41+08:00"
   }
 }
