@@ -7,6 +7,7 @@
   "additionalProperties": false,
   "required": [
     "dashen",
+    "secretary",
     "job",
     "threads_editor",
     "finance",
@@ -20,6 +21,7 @@
   "properties": {
     "$schema": { "type": "string" },
     "dashen": { "$ref": "#/$defs/dashen" },
+    "secretary": { "$ref": "#/$defs/secretary" },
     "job": { "$ref": "#/$defs/job" },
     "threads_editor": { "$ref": "#/$defs/threads_editor" },
     "finance": { "$ref": "#/$defs/finance" },
@@ -44,8 +46,8 @@
         },
         "status": {
           "type": "string",
-          "enum": ["工作中", "等子安", "待命"],
-          "description": "工作中會走到座位打字；等子安會坐在座位、頭頂顯示等你；待命會走去休息區。"
+          "enum": ["工作中", "等子安", "待命", "暫停"],
+          "description": "工作中會走到座位打字；等子安會坐在座位、頭頂顯示等你；待命會走去休息區；暫停也在休息區，卡片顯示暫停（過年後再開始）。"
         },
         "doing": { "type": "string", "maxLength": 200, "description": "現在在做什麼。沒有就空字串。" },
         "today_result": { "type": "string", "maxLength": 200, "description": "今天已經做成的事。沒有就空字串。" },
@@ -59,6 +61,9 @@
     },
     "dashen": {
       "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "大神" }, "agent_id": { "const": "c2650d00-9535-4d5a-b062-ab33e888b81e" } } }]
+    },
+    "secretary": {
+      "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "大神秘書" }, "agent_id": { "const": "6f0b737f-c84d-4fec-93fa-1447654dc6bb" } } }]
     },
     "job": {
       "allOf": [{ "$ref": "#/$defs/agent" }, { "type": "object", "properties": { "name": { "const": "求職專員" }, "agent_id": { "const": "6a6f36a4-0719-4bbe-82b1-c4e911c1391d" } } }]
@@ -117,17 +122,24 @@
         },
         "agent": {
           "type": "string",
-          "enum": ["dashen", "job", "threads_editor", "finance", "claude", "sudajiang", "dip_sauce", "restaurant_ai"],
+          "enum": ["dashen", "secretary", "job", "threads_editor", "finance", "claude", "sudajiang", "dip_sauce", "restaurant_ai"],
           "description": "發問的助理 id。只能改自己的題。"
         },
-        "question": { "type": "string", "minLength": 1, "maxLength": 100, "description": "問子安的那一句。要能用選項回答，不要叫他打字。" },
+        "question": { "type": "string", "minLength": 1, "maxLength": 100, "description": "問子安的那一句。會跟著選項一起複製進回覆。" },
         "options": {
           "type": "array",
           "minItems": 2,
           "maxItems": 4,
           "uniqueItems": true,
-          "description": "2 到 4 個短選項。點下去會原句複製給他貼回對話。",
+          "description": "2 到 4 個按鈕文字。沒有 copies 時，點下去會把這句貼進回覆。",
           "items": { "type": "string", "minLength": 1, "maxLength": 36 }
+        },
+        "copies": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "description": "選填，要跟 options 一樣多。某一格有字，貼上的句子就用這句，不用按鈕文字。空字串代表用按鈕文字。用來做「我現在去回答」這種要他接著打數字的按鈕。",
+          "items": { "type": "string", "maxLength": 80 }
         },
         "why": { "type": "string", "minLength": 1, "maxLength": 100, "description": "為什麼現在要問。顯示在「為什麼要問」後面。" },
         "urgency": {

@@ -9,6 +9,15 @@
     "updated_at": "2026-12-01T09:10:00+08:00",
     "agent_id": "c2650d00-9535-4d5a-b062-ab33e888b81e"
   },
+  "secretary": {
+    "name": "大神秘書",
+    "status": "工作中",
+    "doing": "幫大神看大家的進度",
+    "today_result": "把今天要問的事排好了",
+    "waiting_for": "",
+    "updated_at": "2026-12-01T09:15:00+08:00",
+    "agent_id": "6f0b737f-c84d-4fec-93fa-1447654dc6bb"
+  },
   "job": {
     "name": "求職專員",
     "status": "等子安",

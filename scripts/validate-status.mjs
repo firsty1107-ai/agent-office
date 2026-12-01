@@ -6,6 +6,7 @@ import { checkQuestionList, validTaipeiTime } from "../js/questions.js";
 
 const NAMES = {
   dashen: "大神",
+  secretary: "大神秘書",
   job: "求職專員",
   threads_editor: "外送日記小編",
   finance: "理財管家",
@@ -15,7 +16,7 @@ const NAMES = {
   restaurant_ai: "餐廳AI叫貨對帳專員",
 };
 const IDS = Object.keys(NAMES);
-const STATUSES = new Set(["工作中", "等子安", "待命"]);
+const STATUSES = new Set(["工作中", "等子安", "待命", "暫停"]);
 const AGENT_IDS = Object.fromEntries(AGENTS.map((agent) => [agent.id, agent.agentId]));
 const AGENT_KEYS = ["name", "agent_id", "status", "doing", "today_result", "waiting_for", "updated_at"];
 const THREAD_KEYS = ["account", "name", "followers", "views_yesterday", "reach_today", "updated_at"];
@@ -33,7 +34,7 @@ function checkAgent(id, entry, errors) {
   if (extra.length) errors.push(`${id} 多了欄位：${extra.join("、")}`);
   if (entry.name !== NAMES[id]) errors.push(`${id}.name 必須是「${NAMES[id]}」`);
   if (entry.agent_id !== AGENT_IDS[id]) errors.push(`${id}.agent_id 不能改，必須是 ${AGENT_IDS[id]}`);
-  if (!STATUSES.has(entry.status)) errors.push(`${id}.status 只能是 工作中、等子安、待命`);
+  if (!STATUSES.has(entry.status)) errors.push(`${id}.status 只能是 工作中、等子安、待命、暫停`);
   for (const key of ["doing", "today_result", "waiting_for"]) {
     if (typeof entry[key] !== "string") errors.push(`${id}.${key} 必須是字串`);
     else if ([...entry[key]].length > 200) errors.push(`${id}.${key} 請不要超過 200 字`);

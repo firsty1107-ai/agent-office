@@ -4,7 +4,7 @@ import { clearAnswered, normalizeQuestions } from "./questions.js";
 import { mountLobby } from "./lobby.js";
 
 const POLL_MS = 60_000;
-const STATUSES = new Set(["工作中", "等子安", "待命"]);
+const STATUSES = new Set(["工作中", "等子安", "待命", "暫停"]);
 
 const params = new URLSearchParams(location.search);
 const requested = params.get("status") || "status.json";
@@ -77,13 +77,18 @@ function renderResults() {
   resultsEl.innerHTML = AGENTS.map((agent) => {
     const rec = records[agent.id];
     const result = rec.today_result.trim();
-    return `<li class="result${result ? "" : " is-empty"}" data-agent="${agent.id}" style="--accent:${agent.accent}">
+    const body = result
+      ? `<p class="result-text">${esc(result)}</p>`
+      : rec.status === "暫停"
+        ? `<p class="result-text">暫停（過年後再開始）</p>`
+        : `<p class="result-text">今天還沒有寫成果</p>`;
+    return `<li class="result${result || rec.status === "暫停" ? "" : " is-empty"}" data-agent="${agent.id}" style="--accent:${agent.accent}">
       <span class="avatar">${robotAvatar(agent)}</span>
       <div class="result-top">
         <span class="who">${esc(rec.name)}</span>
         ${badge(rec.status)}
       </div>
-      <p class="result-text">${result ? esc(result) : "今天還沒有寫成果"}</p>
+      ${body}
       <a class="open-chat" href="${esc(replyHref(rec.agent_id))}">打開對話</a>
     </li>`;
   }).join("");

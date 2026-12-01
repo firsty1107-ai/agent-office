@@ -2,7 +2,7 @@ import { AGENT_BY_ID } from "./agents.js";
 
 const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/;
 const ID_RE = /^[a-z0-9][a-z0-9-]{1,40}$/;
-const KEYS = ["id", "agent", "question", "options", "why", "urgency", "created_at"];
+const KEYS = ["id", "agent", "question", "options", "copies", "why", "urgency", "created_at"];
 const RANK = { high: 0, medium: 1, low: 2 };
 
 export const ANSWERED_KEY = "agent-office-answered";
@@ -14,6 +14,7 @@ export const QUESTION_LIMITS = {
   question: 100,
   why: 100,
   option: 36,
+  copy: 80,
   minOptions: 2,
   maxOptions: 4,
 };
@@ -80,7 +81,26 @@ export function parseQuestion(item) {
     }
   }
 
-  if (errors.length || !options || !question || !why) return { errors };
+  let copies = null;
+  if ("copies" in item) {
+    if (!Array.isArray(item.copies)) {
+      errors.push("copies 必須是陣列，或整段拿掉");
+    } else if (!Array.isArray(item.options) || item.copies.length !== item.options.length) {
+      errors.push("copies 要跟 options 一樣多");
+    } else {
+      copies = [];
+      for (const copy of item.copies) {
+        if (typeof copy !== "string" || copy !== copy.trim() || chars(copy) > QUESTION_LIMITS.copy) {
+          errors.push(`copies 每一項是 0 到 ${QUESTION_LIMITS.copy} 字，不要前後空白`);
+          copies = null;
+          break;
+        }
+        copies.push(copy);
+      }
+    }
+  }
+
+  if (errors.length || !options || !question || !why || ("copies" in item && !copies)) return { errors };
   return {
     errors,
     question: {
@@ -88,11 +108,18 @@ export function parseQuestion(item) {
       agent: item.agent,
       question,
       options,
+      copies: copies || options.map(() => ""),
       why,
       urgency: item.urgency,
       created_at: item.created_at,
     },
   };
+}
+
+export function replyClause(question, option) {
+  const index = question.options.indexOf(option);
+  const custom = index >= 0 ? question.copies?.[index] : "";
+  return custom || option;
 }
 
 export function checkQuestionList(list) {

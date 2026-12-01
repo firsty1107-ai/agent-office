@@ -8,6 +8,7 @@ import {
   loadAnswered,
   reloadAnswered,
   rememberAnswer,
+  replyClause,
   replySentence,
 } from "./questions.js";
 
@@ -26,7 +27,14 @@ function esc(value) {
 }
 
 function keyOf(question) {
-  return [question.id, question.urgency, question.question, question.why, question.options.join("\u0001")].join("\u0002");
+  return [
+    question.id,
+    question.urgency,
+    question.question,
+    question.why,
+    question.options.join("\u0001"),
+    (question.copies || []).join("\u0001"),
+  ].join("\u0002");
 }
 
 function canAnimate(node) {
@@ -470,7 +478,7 @@ export function mountLobby() {
       el.disabled = true;
     });
     button.classList.add("is-picked");
-    const text = replySentence(agent.replyName, option, question.question);
+    const text = replySentence(agent.replyName, replyClause(question, option), question.question);
     deliver(text, agent.agentId);
     answered = rememberAnswer(question.id, option);
     paintChrome(pendingOf().length, questions.length);

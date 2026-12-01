@@ -368,6 +368,15 @@ body.no-webgl .scene-wrap { height: auto; }
   background: rgba(158, 176, 200, 0.08);
 }
 
+.badge.pause, .pill.pause {
+  color: #e4d4ff;
+  border-color: rgba(190, 160, 255, 0.75);
+  background: rgba(180, 140, 255, 0.14);
+  white-space: normal;
+  line-height: 1.35;
+  text-align: right;
+}
+
 .cards {
   list-style: none;
   padding: 0;

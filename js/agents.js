@@ -17,6 +17,20 @@ export const AGENTS = [
     rest: { x: -6.2, z: 2.55 },
   },
   {
+    id: "secretary",
+    agentId: "6f0b737f-c84d-4fec-93fa-1447654dc6bb",
+    name: "大神秘書",
+    short: "秘書",
+    replyName: "大神秘書",
+    accent: "#c9a6ff",
+    gm: false,
+    row: "front",
+    accessory: "antenna",
+    lane: 1.05,
+    seat: { x: -6.9, z: -0.2 },
+    rest: { x: -7.0, z: 3.15 },
+  },
+  {
     id: "job",
     agentId: "6a6f36a4-0719-4bbe-82b1-c4e911c1391d",
     name: "求職專員",
@@ -126,4 +140,5 @@ export const STATUS_PILL = {
   工作中: { text: "工作中", cls: "work" },
   等子安: { text: "等你", cls: "wait" },
   待命: { text: "待命", cls: "idle" },
+  暫停: { text: "暫停", cls: "pause" },
 };
