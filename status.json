@@ -18,11 +18,11 @@
   },
   "threads_editor": {
     "name": "外送日記小編",
-    "status": "待命",
-    "doing": "",
-    "today_result": "",
-    "waiting_for": "",
-    "updated_at": "2026-12-01T08:00:00+08:00"
+    "status": "等子安",
+    "doing": "每兩小時巡 Threads 留言並自動回覆",
+    "today_result": "12/1 08:06 回覆 1 則留言（硬幣那篇）；11/30 共回 16 則留言",
+    "waiting_for": "子安提供 AI 標籤截圖／連結；11/29 的 5 則巡貼留言草稿等子安說「發」",
+    "updated_at": "2026-12-01T08:39:33+08:00"
   },
   "finance": {
     "name": "理財管家",
