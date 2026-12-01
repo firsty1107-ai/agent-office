@@ -65,11 +65,11 @@
   },
   "restaurant_ai": {
     "name": "餐廳AI叫貨對帳專員",
-    "status": "等子安",
-    "doing": "本週找第一家客人計畫",
-    "today_result": "完成本週行動計畫、14 天免費試用方案與 LINE 話術草稿，交大神審核",
-    "waiting_for": "等子安和大神審核本週計畫與話術",
-    "updated_at": "2026-12-01T18:25:14+08:00",
+    "status": "工作中",
+    "doing": "把餐廳AI叫貨對帳方案重做成專業商業報告",
+    "today_result": "",
+    "waiting_for": "",
+    "updated_at": "2026-12-01T18:29:03+08:00",
     "agent_id": "470c8904-20ad-4b65-9545-e7cb85b71ede"
   },
   "threads": {
