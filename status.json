@@ -26,11 +26,11 @@
   },
   "finance": {
     "name": "理財管家",
-    "status": "待命",
-    "doing": "",
-    "today_result": "",
-    "waiting_for": "",
-    "updated_at": "2026-12-01T08:00:00+08:00"
+    "status": "等子安",
+    "doing": "資遣後空窗期現金流試算、每日還款到期提醒",
+    "today_result": "完成暫定試算（用假設值）並把缺的資料縮成 3 題；今日還款檢查無 2 天後到期項目",
+    "waiting_for": "請子安回 3 題：存款、每月生活費、渣打貸款利率",
+    "updated_at": "2026-12-01T08:38:47+08:00"
   },
   "claude": {
     "name": "Claude",
