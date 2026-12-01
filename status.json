@@ -2,11 +2,11 @@
   "$schema": "./status.schema.json",
   "dashen": {
     "name": "大神",
-    "status": "待命",
+    "status": "工作中",
     "doing": "",
     "today_result": "蘇大醬文案審完、開了秘書、餐廳AI啟動",
     "waiting_for": "",
-    "updated_at": "2026-12-01T18:23:00+08:00",
+    "updated_at": "2026-12-01T18:29:00+08:00",
     "agent_id": "c2650d00-9535-4d5a-b062-ab33e888b81e"
   },
   "secretary": {
@@ -47,38 +47,38 @@
   },
   "claude": {
     "name": "Claude",
-    "status": "待命",
+    "status": "工作中",
     "doing": "",
-    "today_result": "",
+    "today_result": "蘇大醬賣場文案、Logo v2 三案、辦公室主動提問改版",
     "waiting_for": "",
-    "updated_at": "2026-12-01T08:00:00+08:00",
+    "updated_at": "2026-12-01T18:29:00+08:00",
     "agent_id": "a191f161-322f-4134-9f52-92f1b27ffec1"
   },
   "sudajiang": {
     "name": "蘇大醬品牌專員",
-    "status": "等子安",
+    "status": "工作中",
     "doing": "蘇大醬 logo 重做準備、商標初查追蹤",
     "today_result": "完成智慧局第30類商標初查，未見同名；Page與準備清單已統一改名蘇大醬；排好12月到2月時程",
-    "waiting_for": "請子安丟2到3個喜歡的logo參考圖",
-    "updated_at": "2026-12-01T08:37:54+08:00",
+    "waiting_for": "",
+    "updated_at": "2026-12-01T18:29:00+08:00",
     "agent_id": "3062e109-c0cb-4576-ba33-838a84c0de05"
   },
   "dip_sauce": {
     "name": "沾粉醬料商機專員",
-    "status": "等子安",
+    "status": "暫停",
     "doing": "",
-    "today_result": "台灣起步方案已完成，報告做成 Page",
+    "today_result": "等資遣費入帳再決定預算",
     "waiting_for": "請子安決定走 3 萬或 5 萬方案，以及要不要先向代工廠詢價",
-    "updated_at": "2026-12-01T09:48:29+08:00",
+    "updated_at": "2026-12-01T18:29:00+08:00",
     "agent_id": "cba6bb9b-874d-4963-974f-de7428006fc7"
   },
   "restaurant_ai": {
     "name": "餐廳AI叫貨對帳專員",
-    "status": "等子安",
+    "status": "工作中",
     "doing": "小餐廳 AI 叫貨對帳起步方案",
-    "today_result": "起步方案報告完成並交給大神",
+    "today_result": "完成本週找第一家客人計畫，12/2 開始",
     "waiting_for": "請子安確認「肖哥」正確名稱和外送平均時薪",
-    "updated_at": "2026-12-01T08:38:41+08:00",
+    "updated_at": "2026-12-01T18:29:00+08:00",
     "agent_id": "470c8904-20ad-4b65-9545-e7cb85b71ede"
   },
   "threads": {
@@ -99,6 +99,16 @@
       "why": "沒有這三個數字，還款計畫只能用假設值。",
       "urgency": "high",
       "created_at": "2026-12-01T18:20:00+08:00"
+    },
+    {
+      "id": "dashen-logo-v2",
+      "agent": "dashen",
+      "question": "蘇大醬 Logo v2 選哪一案？",
+      "options": ["提案 A", "提案 B", "提案 C", "都不要重做"],
+      "copies": ["蘇大醬 Logo v2 選提案 A", "蘇大醬 Logo v2 選提案 B", "蘇大醬 Logo v2 選提案 C", "蘇大醬 Logo v2 都不要重做"],
+      "why": "選定後才能整理成正式版",
+      "urgency": "high",
+      "created_at": "2026-12-01T18:29:00+08:00"
     },
     {
       "id": "threads-comment-drafts",
