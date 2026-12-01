@@ -1,4 +1,4 @@
-import { AGENTS, AGENT_BY_ID, STATUS_PILL } from "./agents.js";
+import { AGENTS, AGENT_BY_ID, STATUS_PILL, replyHref } from "./agents.js";
 
 const POLL_MS = 60_000;
 const STATUSES = new Set(["工作中", "等子安", "待命"]);
@@ -60,7 +60,23 @@ function normalizeAgent(id, raw) {
     today_result: typeof source.today_result === "string" ? source.today_result : "",
     waiting_for: typeof source.waiting_for === "string" ? source.waiting_for : "",
     updated_at: typeof source.updated_at === "string" ? source.updated_at : "",
+    agent_id: typeof source.agent_id === "string" && source.agent_id.trim() ? source.agent_id.trim() : fallback.agentId,
   };
+}
+
+function replyLink(agentId, waiting) {
+  const href = replyHref(agentId);
+  const cls = waiting ? "reply reply-now" : "reply reply-quiet";
+  const label = waiting ? "去回覆 →" : "去回覆";
+  return `<a class="${cls}" href="${esc(href)}">${label}</a>`;
+}
+
+function bindReplyLinks(root) {
+  root.querySelectorAll("a.reply").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.stopPropagation();
+    });
+  });
 }
 
 function oneLiner(rec) {
@@ -79,17 +95,22 @@ function badge(status) {
 function renderCards() {
   cardList.innerHTML = AGENTS.map((agent) => {
     const rec = records[agent.id];
-    const pressed = agent.id === selectedId ? "true" : "false";
-    return `<li><button class="card" type="button" data-id="${agent.id}" style="--accent:${agent.accent}" aria-pressed="${pressed}">
-      <span class="swatch" aria-hidden="true"></span>
-      <span class="who">${esc(rec.name)}</span>
-      ${badge(rec.status)}
-      <span class="doing">${esc(oneLiner(rec))}</span>
-    </button></li>`;
+    const selected = agent.id === selectedId ? " is-selected" : "";
+    const waiting = rec.status === "等子安";
+    return `<li><article class="card${selected}" data-id="${agent.id}" style="--accent:${agent.accent}">
+      <button class="card-hit" type="button" data-id="${agent.id}">
+        <span class="swatch" aria-hidden="true"></span>
+        <span class="who">${esc(rec.name)}</span>
+        ${badge(rec.status)}
+        <span class="doing">${esc(oneLiner(rec))}</span>
+      </button>
+      ${replyLink(rec.agent_id, waiting)}
+    </article></li>`;
   }).join("");
-  cardList.querySelectorAll(".card").forEach((button) => {
+  cardList.querySelectorAll(".card-hit").forEach((button) => {
     button.addEventListener("click", () => select(button.dataset.id, "card"));
   });
+  bindReplyLinks(cardList);
 }
 
 function renderDetail(scrollMode) {
@@ -112,7 +133,9 @@ function renderDetail(scrollMode) {
       <div><dt>在等子安什麼</dt><dd>${emptyText(rec.waiting_for)}</dd></div>
       <div><dt>更新時間</dt><dd>${esc(formatTaipei(rec.updated_at))} <span class="muted">台北</span></dd></div>
     </dl>
+    ${replyLink(rec.agent_id, rec.status === "等子安")}
   </article>`;
+  bindReplyLinks(detailEl);
   if (scrollMode) {
     detailEl.scrollIntoView({ behavior: "smooth", block: scrollMode });
   }

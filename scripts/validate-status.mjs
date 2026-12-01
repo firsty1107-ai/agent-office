@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { AGENTS } from "../js/agents.js";
 
 const NAMES = {
   dashen: "大神",
@@ -15,7 +16,8 @@ const NAMES = {
 const IDS = Object.keys(NAMES);
 const STATUSES = new Set(["工作中", "等子安", "待命"]);
 const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/;
-const AGENT_KEYS = ["name", "status", "doing", "today_result", "waiting_for", "updated_at"];
+const AGENT_IDS = Object.fromEntries(AGENTS.map((agent) => [agent.id, agent.agentId]));
+const AGENT_KEYS = ["name", "agent_id", "status", "doing", "today_result", "waiting_for", "updated_at"];
 const THREAD_KEYS = ["account", "name", "followers", "views_yesterday", "reach_today", "updated_at"];
 
 const args = process.argv.slice(2).filter((arg) => arg !== "--seed");
@@ -34,6 +36,7 @@ function checkAgent(id, entry, errors) {
   const extra = Object.keys(entry).filter((key) => !AGENT_KEYS.includes(key));
   if (extra.length) errors.push(`${id} 多了欄位：${extra.join("、")}`);
   if (entry.name !== NAMES[id]) errors.push(`${id}.name 必須是「${NAMES[id]}」`);
+  if (entry.agent_id !== AGENT_IDS[id]) errors.push(`${id}.agent_id 不能改，必須是 ${AGENT_IDS[id]}`);
   if (!STATUSES.has(entry.status)) errors.push(`${id}.status 只能是 工作中、等子安、待命`);
   for (const key of ["doing", "today_result", "waiting_for"]) {
     if (typeof entry[key] !== "string") errors.push(`${id}.${key} 必須是字串`);

@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { CSS2DObject, CSS2DRenderer } from "three/addons/renderers/CSS2DRenderer.js";
-import { AGENTS, STATUS_PILL } from "./agents.js";
+import { AGENTS, STATUS_PILL, replyHref } from "./agents.js";
 
 const GM = { x0: -8.05, x1: -3.95, z0: -5.7, z1: -2.12, door0: -6.45, door1: -4.95 };
 const CORRIDOR_Z = 1.2;
@@ -179,6 +179,9 @@ export function start(container, hooks) {
     const pill = STATUS_PILL[status] || STATUS_PILL["待命"];
     agent.pillEl.textContent = pill.text;
     agent.pillEl.className = `pill ${pill.cls}`;
+    const botId = rec.agent_id || agent.def.agentId;
+    agent.replyEl.href = replyHref(botId);
+    agent.replyEl.hidden = status !== "等子安";
 
     if (agent.logical !== status) {
       agent.logical = status;
@@ -460,6 +463,7 @@ export function start(container, hooks) {
       nameMini: nameEl.querySelector(".mini"),
       bubbleEl,
       pillEl: desk.pillEl,
+      replyEl: desk.replyEl,
       screenMat: desk.screenMat,
       glow: desk.glow,
       phase: "rest",
@@ -566,6 +570,8 @@ export function start(container, hooks) {
 
     const anchor = document.createElement("div");
     anchor.className = "label-anchor";
+    const row = document.createElement("div");
+    row.className = "pill-row";
     const pillEl = document.createElement("button");
     pillEl.type = "button";
     pillEl.className = "pill idle";
@@ -575,12 +581,21 @@ export function start(container, hooks) {
       event.stopPropagation();
       hooks.onSelect(def.id);
     });
-    anchor.appendChild(pillEl);
+    const replyEl = document.createElement("a");
+    replyEl.className = "pill-reply";
+    replyEl.textContent = "去回覆";
+    replyEl.href = replyHref(def.agentId);
+    replyEl.hidden = true;
+    replyEl.addEventListener("click", (event) => {
+      event.stopPropagation();
+    });
+    row.append(pillEl, replyEl);
+    anchor.appendChild(row);
     const pillObj = new CSS2DObject(anchor);
     pillObj.position.set(0, 0.22, 1.02);
     group.add(pillObj);
     scene.add(group);
-    return { screenMat, glow, pillEl };
+    return { screenMat, glow, pillEl, replyEl };
   }
 
   function buildFloor() {
