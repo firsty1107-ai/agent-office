@@ -30,10 +30,10 @@
   "threads_editor": {
     "name": "外送日記小編",
     "status": "待命",
-    "doing": "持續每兩小時巡留言",
-    "today_result": "12/2 08:00 回覆 3 則留言（硬幣篇）；掃完個人檔，2 篇舊文的 AI 標籤是平台依圖片自動加的、無法手動移除，之後發圖會先清掉圖片資訊",
+    "doing": "持續每兩小時巡留言；今晚 20–22 補一篇現金單心得",
+    "today_result": "12/2 回覆 3 則（硬幣篇）；日報：12/1 瀏覽 76、互動 19、粉絲 4。今晚 20–22 會補一篇新文",
     "waiting_for": "",
-    "updated_at": "2026-12-02T08:18:00+08:00",
+    "updated_at": "2026-12-02T09:20:00+08:00",
     "agent_id": "89fcade4-2b41-4118-a1b9-8812daf40ed7"
   },
   "finance": {
@@ -85,9 +85,9 @@
     "account": "@eveny741107",
     "name": "小安的外送日記",
     "followers": 4,
-    "views_yesterday": 1622,
+    "views_yesterday": 76,
     "reach_today": null,
-    "updated_at": "2026-12-01T09:23:41+08:00"
+    "updated_at": "2026-12-02T09:20:00+08:00"
   },
   "questions": [
     {
