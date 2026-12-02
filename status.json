@@ -74,11 +74,11 @@
   },
   "restaurant_ai": {
     "name": "餐廳AI叫貨對帳專員",
-    "status": "工作中",
+    "status": "等子安",
     "doing": "免費叫貨單健檢檢查表與結果範本",
-    "today_result": "依審閱意見補強名單：拿掉證據不足的阿美小吃店、改列天亮以後早午餐，補上公開聯絡管道與現場拜訪稿，尚未對外聯絡",
-    "waiting_for": "",
-    "updated_at": "2026-12-02T17:24:47+08:00",
+    "today_result": "完成現場用檢查表（docx/pdf）與一頁健檢結果範本（pptx/pdf/png），未對外聯絡",
+    "waiting_for": "等子安去現場拜訪第一家",
+    "updated_at": "2026-12-02T17:28:15+08:00",
     "agent_id": "470c8904-20ad-4b65-9545-e7cb85b71ede"
   },
   "threads": {
