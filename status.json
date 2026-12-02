@@ -29,11 +29,11 @@
   },
   "threads_editor": {
     "name": "外送日記小編",
-    "status": "等子安",
-    "doing": "12/1 晚間巡貼已完成，搜尋頁載不出來沒有新草稿；持續每兩小時巡留言",
-    "today_result": "11/30 瀏覽 1,622，粉絲 4；12/1 回覆 3 則留言（硬幣那篇）。晚間巡貼因搜尋／首頁載不出來，沒有新草稿。",
-    "waiting_for": "子安提供 AI 標籤截圖／連結；硬幣篇 3 則留言草稿與 11/29 巡貼草稿等他說「發」",
-    "updated_at": "2026-12-01T20:18:08+08:00",
+    "status": "工作中",
+    "doing": "12/2 08:00 巡到 1 則待回，正在連同昨晚未發出的 2 則一併發出（皆為硬幣篇底下留言）",
+    "today_result": "12/2 08:00 起開始處理留言回覆",
+    "waiting_for": "",
+    "updated_at": "2026-12-02T08:05:20+08:00",
     "agent_id": "89fcade4-2b41-4118-a1b9-8812daf40ed7"
   },
   "finance": {
@@ -105,30 +105,6 @@
       "why": "沒有這三個數字，還款計畫只能用假設值。",
       "urgency": "high",
       "created_at": "2026-12-01T18:20:00+08:00"
-    },
-    {
-      "id": "threads-comment-drafts",
-      "agent": "threads_editor",
-      "question": "有 8 則留言草稿等你看",
-      "options": [
-        "現在去看",
-        "今天先不發"
-      ],
-      "why": "八則草稿還在等，沒看過就不能發。",
-      "urgency": "medium",
-      "created_at": "2026-12-01T18:21:00+08:00"
-    },
-    {
-      "id": "threads-ai-label",
-      "agent": "threads_editor",
-      "question": "找不到 AI 標籤，需要一張有標籤的貼文截圖",
-      "options": [
-        "我去傳截圖",
-        "不用管標籤"
-      ],
-      "why": "沒有那張截圖，就不知道標籤要放哪。",
-      "urgency": "medium",
-      "created_at": "2026-12-01T18:22:00+08:00"
     }
   ]
 }
