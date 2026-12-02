@@ -74,11 +74,11 @@
   },
   "restaurant_ai": {
     "name": "餐廳AI叫貨對帳專員",
-    "status": "工作中",
-    "doing": "樹林土城首批潛在客戶名單",
-    "today_result": "商業計畫書改做成 17 頁彩色 PowerPoint 簡報（深藍＋琥珀配色，含講稿備註），可直接投影",
-    "waiting_for": "",
-    "updated_at": "2026-12-02T16:51:28+08:00",
+    "status": "待命",
+    "doing": "首批潛在客戶名單與開場白",
+    "today_result": "完成樹林、土城首批 5 家潛在客戶名單與 LINE 開場白草稿，已交大神審閱，尚未對外聯絡",
+    "waiting_for": "等大神審閱名單",
+    "updated_at": "2026-12-02T16:55:47+08:00",
     "agent_id": "470c8904-20ad-4b65-9545-e7cb85b71ede"
   },
   "threads": {
