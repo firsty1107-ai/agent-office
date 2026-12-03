@@ -31,9 +31,9 @@
     "name": "外送日記小編",
     "status": "待命",
     "doing": "持續每兩小時巡留言；9 點日報",
-    "today_result": "12/3 回覆 juu555_tw 1 則（硬幣篇）",
+    "today_result": "12/3 9 點日報完成：12/2 瀏覽 130、粉絲 4",
     "waiting_for": "",
-    "updated_at": "2026-12-03T08:07:00+08:00",
+    "updated_at": "2026-12-03T09:25:00+08:00",
     "agent_id": "89fcade4-2b41-4118-a1b9-8812daf40ed7"
   },
   "finance": {
@@ -85,9 +85,9 @@
     "account": "@eveny741107",
     "name": "小安的外送日記",
     "followers": 4,
-    "views_yesterday": 76,
+    "views_yesterday": 130,
     "reach_today": null,
-    "updated_at": "2026-12-02T09:20:00+08:00"
+    "updated_at": "2026-12-03T09:25:00+08:00"
   },
   "questions": [
     {
