@@ -31,9 +31,9 @@
     "name": "外送日記小編",
     "status": "等子安",
     "doing": "圖鑑 #2 草稿已交大神審，過了就在今晚 20–22 點發",
-    "today_result": "12/4 回覆 2 則留言；日報：12/3 瀏覽 5,735、粉絲 5；圖鑑 #2 草稿完成",
+    "today_result": "12/5 日報：7 天瀏覽 15,370、互動 154、粉絲 5（昨日單日數字頁面看不到）",
     "waiting_for": "大神審圖鑑 #2，並轉達子安同意",
-    "updated_at": "2026-12-04T17:32:00+08:00",
+    "updated_at": "2026-12-05T09:25:00+08:00",
     "agent_id": "89fcade4-2b41-4118-a1b9-8812daf40ed7"
   },
   "finance": {
@@ -85,9 +85,9 @@
     "account": "@eveny741107",
     "name": "小安的外送日記",
     "followers": 5,
-    "views_yesterday": 5735,
+    "views_yesterday": null,
     "reach_today": null,
-    "updated_at": "2026-12-04T09:20:00+08:00"
+    "updated_at": "2026-12-05T09:25:00+08:00"
   },
   "questions": [
     {
