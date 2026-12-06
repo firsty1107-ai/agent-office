@@ -29,11 +29,11 @@
   },
   "threads_editor": {
     "name": "外送日記小編",
-    "status": "等子安",
-    "doing": "圖鑑 #2 草稿已交大神審，過了就在今晚 20–22 點發",
-    "today_result": "12/5 日報：7 天瀏覽 15,370、互動 154、粉絲 5（昨日單日數字頁面看不到）",
-    "waiting_for": "大神審圖鑑 #2，並轉達子安同意",
-    "updated_at": "2026-12-05T09:25:00+08:00",
+    "status": "待命",
+    "doing": "下午 14:00–17:00 補發圖鑑 #2，並補回兩則留言",
+    "today_result": "12/6 日報：12/5 瀏覽 64、粉絲 5；圖鑑 #2 昨晚未發出，改下午補發",
+    "waiting_for": "",
+    "updated_at": "2026-12-06T09:17:00+08:00",
     "agent_id": "89fcade4-2b41-4118-a1b9-8812daf40ed7"
   },
   "finance": {
@@ -85,9 +85,9 @@
     "account": "@eveny741107",
     "name": "小安的外送日記",
     "followers": 5,
-    "views_yesterday": null,
+    "views_yesterday": 64,
     "reach_today": null,
-    "updated_at": "2026-12-05T09:25:00+08:00"
+    "updated_at": "2026-12-06T09:17:00+08:00"
   },
   "questions": [
     {
