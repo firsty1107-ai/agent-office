@@ -30,10 +30,10 @@
   "threads_editor": {
     "name": "外送日記小編",
     "status": "待命",
-    "doing": "已排好：六樓飲料單 12/7 晚上 9 點、辦公室驚魂單 12/8 晚上 9 點",
-    "today_result": "12/6 補發圖鑑 #2；發「最恐怖外送地點」；晚間巡貼留言 6 則；兩篇新草稿排定 12/7、12/8 發",
+    "doing": "今晚 21 點發六樓飲料單；12/8 21 點發辦公室驚魂單",
+    "today_result": "日報：12/6 瀏覽 1,049、粉絲 6",
     "waiting_for": "",
-    "updated_at": "2026-12-06T20:18:00+08:00",
+    "updated_at": "2026-12-07T09:17:00+08:00",
     "agent_id": "89fcade4-2b41-4118-a1b9-8812daf40ed7"
   },
   "finance": {
@@ -84,10 +84,10 @@
   "threads": {
     "account": "@eveny741107",
     "name": "小安的外送日記",
-    "followers": 5,
-    "views_yesterday": 64,
+    "followers": 6,
+    "views_yesterday": 1049,
     "reach_today": null,
-    "updated_at": "2026-12-06T17:22:00+08:00"
+    "updated_at": "2026-12-07T09:17:00+08:00"
   },
   "questions": [
     {
