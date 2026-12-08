@@ -38,11 +38,11 @@
   },
   "finance": {
     "name": "理財管家",
-    "status": "待命",
-    "doing": "",
-    "today_result": "還款平台已照子安記帳 app 同步，12 月生活費缺口已算好，大神已審過",
-    "waiting_for": "",
-    "updated_at": "2026-12-05T08:40:00+08:00",
+    "status": "等子安",
+    "doing": "12 月外送排班建議和失業給付文件清單",
+    "today_result": "兩份規劃已交大神審",
+    "waiting_for": "大神審核後轉給子安",
+    "updated_at": "2026-12-08T08:30:00+08:00",
     "agent_id": "4085562f-5363-4e71-aa1b-ba4485e7f538"
   },
   "claude": {
