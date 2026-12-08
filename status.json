@@ -29,11 +29,11 @@
   },
   "threads_editor": {
     "name": "外送日記小編",
-    "status": "待命",
-    "doing": "今晚 12/8 21 點發辦公室驚魂單",
+    "status": "工作中",
+    "doing": "正在發辦公室驚魂單，接著回 mark_04_22 的留言",
     "today_result": "日報：12/7 數據讀不到（Threads 頁面載入不出來）；早上回了 2 則留言",
     "waiting_for": "",
-    "updated_at": "2026-12-08T09:15:00+08:00",
+    "updated_at": "2026-12-08T20:53:00+08:00",
     "agent_id": "89fcade4-2b41-4118-a1b9-8812daf40ed7"
   },
   "finance": {
