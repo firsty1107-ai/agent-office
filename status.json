@@ -30,10 +30,10 @@
   "threads_editor": {
     "name": "外送日記小編",
     "status": "待命",
-    "doing": "今晚 21 點發六樓飲料單；12/8 21 點發辦公室驚魂單",
-    "today_result": "日報：12/6 瀏覽 1,049、粉絲 6",
+    "doing": "今晚 12/8 21 點發辦公室驚魂單",
+    "today_result": "日報：12/7 數據讀不到（Threads 頁面載入不出來）；早上回了 2 則留言",
     "waiting_for": "",
-    "updated_at": "2026-12-07T09:17:00+08:00",
+    "updated_at": "2026-12-08T09:15:00+08:00",
     "agent_id": "89fcade4-2b41-4118-a1b9-8812daf40ed7"
   },
   "finance": {
@@ -85,9 +85,9 @@
     "account": "@eveny741107",
     "name": "小安的外送日記",
     "followers": 6,
-    "views_yesterday": 1049,
+    "views_yesterday": null,
     "reach_today": null,
-    "updated_at": "2026-12-07T09:17:00+08:00"
+    "updated_at": "2026-12-08T09:15:00+08:00"
   },
   "questions": [
     {
