@@ -31,9 +31,9 @@
     "name": "外送日記小編",
     "status": "待命",
     "doing": "",
-    "today_result": "日報：近 7 天瀏覽 10,250、粉絲 7",
+    "today_result": "日報：近 7 天瀏覽 11,278、粉絲 8",
     "waiting_for": "",
-    "updated_at": "2026-12-09T09:20:00+08:00",
+    "updated_at": "2026-12-11T09:16:00+08:00",
     "agent_id": "89fcade4-2b41-4118-a1b9-8812daf40ed7"
   },
   "finance": {
@@ -84,10 +84,10 @@
   "threads": {
     "account": "@eveny741107",
     "name": "小安的外送日記",
-    "followers": 7,
+    "followers": 8,
     "views_yesterday": null,
     "reach_today": null,
-    "updated_at": "2026-12-09T09:20:00+08:00"
+    "updated_at": "2026-12-11T09:16:00+08:00"
   },
   "questions": [
     {
